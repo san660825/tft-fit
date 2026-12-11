@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<script>if(/\/riot\.txt$/.test(location.pathname)){document.write('<style>html{visibility:hidden}</style>');addEventListener('DOMContentLoaded',function(){document.title='riot.txt';document.body.innerText='6fe37a4f-b346-45b8-8ca4-574d3761b99f';document.documentElement.style.visibility='visible';});}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="棋適配 TFT Fit — Tier List 是給所有人的，適配分是給你的。棋組 19 環境陣容、個人適配示範、完整圖鑑與 Team Builder，免登入直接用。">
+<link rel="icon" href="data:,">
+<title>棋適配 TFT Fit｜聯盟戰棋個人適配數據站</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+--bg:#090d16;--bg2:#0d1322;--panel:#121a2c;--panel2:#172238;--line:#24314e;--line2:#2e4066;
+--text:#e8eefb;--dim:#93a4c4;--faint:#64769c;--cyan:#19c8e8;--gold:#f2c14e;--pink:#ff4d7e;
+--good:#2fd68f;--bad:#ff5d5d;--s:#ff4d6d;--a:#ff9430;--b:#f2c14e;--c:#37c978;--d:#7d8cab;
+--cost1:#9aa7bd;--cost2:#2fd68f;--cost3:#2ea8ff;--cost4:#c65df0;--cost5:#f2c14e;--cost7:#ff4d7e;
+--r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1100px 500px at 85% -120px,rgba(25,200,232,.16),transparent 60%),radial-gradient(900px 480px at -10% 0,rgba(242,193,78,.10),transparent 55%),var(--bg);color:var(--text);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.55;padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.num,.stat b{font-family:"Chakra Petch","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+a{color:var(--cyan)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* top bar */
+.topbar{position:sticky;top:0;z-index:50;background:rgba(9,13,22,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:18px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:19px;white-space:nowrap}
+.brand .hex{width:32px;height:32px;display:grid;place-items:center;background:linear-gradient(140deg,var(--cyan),#1769c9);clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%);font-family:"Chakra Petch";font-size:15px;color:#04121d}
+.brand small{color:var(--gold);font-family:"Chakra Petch";letter-spacing:.06em;font-size:13px}
+nav.main{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}
+nav.main button{background:none;border:0;padding:10px 13px;border-radius:9px;color:var(--dim);font-weight:700;min-height:40px}
+nav.main button:hover{color:var(--text);background:var(--panel)}
+nav.main button.on{color:#04121d;background:var(--cyan)}
+.patch-chip{margin-left:6px;font-size:12px;color:var(--gold);border:1px solid rgba(242,193,78,.45);padding:4px 9px;border-radius:999px;white-space:nowrap;font-weight:700}
+/* pages */
+.page{display:none;padding:26px 0 10px}
+.page.on{display:block}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.18;margin:10px 0 12px;font-weight:900;letter-spacing:.01em}
+h1 .hl{color:var(--cyan)} h1 .hl2{color:var(--gold)}
+h2{font-size:clamp(21px,3.4vw,28px);margin:30px 0 6px;font-weight:900}
+h3{font-size:17px;margin:0 0 8px;font-weight:900}
+.lead{color:var(--dim);font-size:16px;max-width:720px;margin:0 0 18px}
+.sub{color:var(--dim);margin:0 0 16px;max-width:820px}
+.eyebrow{color:var(--cyan);font-weight:900;letter-spacing:.14em;font-size:12px}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.grid{display:grid;gap:14px}
+.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--cyan);color:#04121d;border:0;font-weight:900;padding:12px 20px;border-radius:11px;min-height:46px;text-decoration:none}
+.btn.gold{background:var(--gold)}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line2)}
+.btn:active{transform:translateY(1px)}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);border-radius:999px;padding:3px 10px;font-size:12.5px;color:var(--dim);font-weight:700}
+.chip.hot{color:var(--gold);border-color:rgba(242,193,78,.5)}
+.hero{display:grid;grid-template-columns:1.25fr .9fr;gap:22px;align-items:start;padding-top:14px}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 14px}
+.src-line{color:var(--faint);font-size:13px}
+.src-line a{color:var(--dim)}
+.player-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.avatar{width:52px;height:52px;border-radius:14px;background:linear-gradient(140deg,#123a52,#1b5f7a);display:grid;place-items:center;font-size:24px;border:1px solid var(--line2)}
+.player-head b{font-size:19px}
+.rank{color:var(--gold);font-weight:900}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.stat{background:rgba(9,13,22,.45);border:1px solid var(--line);border-radius:11px;padding:10px 8px;text-align:center}
+.stat b{display:block;font-size:19px}
+.stat span{font-size:12px;color:var(--dim)}
+.fit-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line)}
+.fit-row:first-of-type{border-top:0}
+.fit-rank{font-family:"Chakra Petch";font-weight:700;font-size:20px;color:var(--faint);width:26px;text-align:center}
+.fit-row .nm{font-weight:900}
+.fit-row .meta{color:var(--dim);font-size:13px}
+.score{margin-left:auto;text-align:right}
+.score b{font-family:"Chakra Petch";font-size:26px;color:var(--cyan)}
+.score span{display:block;font-size:11px;color:var(--dim)}
+.bar{height:6px;background:#0a101d;border-radius:99px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));border-radius:99px}
+.tag{font-size:11.5px;font-weight:900;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag.warn{background:rgba(255,77,126,.16);color:#ff8fab}
+.tag.gem{background:rgba(47,214,143,.15);color:#5fe6ae}
+.tag.emblem{background:rgba(242,193,78,.15);color:var(--gold)}
+/* unit tiles */
+.units{display:flex;gap:6px;flex-wrap:wrap}
+.unit{width:46px;text-align:center}
+.unit .tile{width:46px;height:46px;border-radius:10px;overflow:hidden;border:2px solid var(--cost1);background:#0a101d;display:grid;place-items:center;font-weight:900;font-size:15px;color:var(--dim);position:relative}
+.unit .tile img{width:100%;height:100%;object-fit:cover;display:block}
+.unit small{display:block;font-size:10.5px;color:var(--dim);margin-top:3px;line-height:1.25;word-break:break-all}
+.unit.carry .tile{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 14px rgba(242,193,78,.35)}
+.unit .star{position:absolute;top:0;right:2px;color:var(--gold);font-size:11px;text-shadow:0 1px 3px #000;z-index:2}
+.cost-1{border-color:var(--cost1)!important}.cost-2{border-color:var(--cost2)!important}.cost-3{border-color:var(--cost3)!important}
+.cost-4{border-color:var(--cost4)!important}.cost-5{border-color:var(--cost5)!important}.cost-7{border-color:var(--cost7)!important}
+/* toolbar */
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.seg{display:flex;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:3px;flex-wrap:wrap}
+.seg button{background:none;border:0;color:var(--dim);font-weight:800;padding:8px 14px;border-radius:8px;min-height:38px}
+.seg button.on{background:var(--cyan);color:#04121d}
+select,input[type=text],input[type=email],input[type=search]{background:var(--panel);border:1px solid var(--line2);border-radius:10px;padding:10px 12px;min-height:42px;color:var(--text)}
+input::placeholder{color:var(--faint)}
+/* comp list */
+.comp-list{display:grid;gap:10px}
+.comp{display:grid;grid-template-columns:52px 1fr auto;gap:14px;align-items:center;background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;text-align:left;width:100%}
+.comp:hover{border-color:var(--line2)}
+.tier-badge{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;font-family:"Chakra Petch";font-weight:700;font-size:22px;color:#14060a}
+.tier-S{background:var(--s);color:#fff}.tier-A{background:var(--a)}.tier-B{background:var(--b)}.tier-C{background:var(--c)}.tier-D{background:var(--d)}
+.tier-OP{background:linear-gradient(140deg,var(--pink),#8b2be2);color:#fff;font-size:16px}
+.comp .nm{font-weight:900;font-size:17px}
+.comp .en{color:var(--faint);font-size:12.5px;font-family:"Chakra Petch"}
+.comp .units{margin-top:8px}
+.comp .unit{width:38px}.comp .unit .tile{width:38px;height:38px;border-radius:8px}
+.comp .unit small{display:none}
+.comp-stats{display:grid;grid-template-columns:repeat(4,64px);gap:8px;text-align:right}
+.comp-stats b{font-family:"Chakra Petch";font-size:17px;display:block}
+.comp-stats span{font-size:11px;color:var(--dim)}
+.fit-pill{grid-column:3;justify-self:end;font-size:12px;color:var(--cyan);font-weight:900}
+/* detail */
+.detail{margin-top:16px;border:1px solid var(--line2);border-radius:16px;background:linear-gradient(180deg,#15203a,var(--panel));padding:20px}
+.detail-head{display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.detail-head .score b{font-size:34px}
+.board{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;max-width:520px;margin:10px 0}
+.cell{aspect-ratio:1;border-radius:10px;background:rgba(9,13,22,.55);border:1px dashed #26365a;display:grid;place-items:center;position:relative;overflow:hidden;padding:0}
+.cell:nth-child(14n+8),.cell:nth-child(14n+9),.cell:nth-child(14n+10),.cell:nth-child(14n+11),.cell:nth-child(14n+12),.cell:nth-child(14n+13),.cell:nth-child(14n+14){transform:translateX(0)}
+.cell .unit{width:100%}.cell .unit .tile{width:100%;height:auto;aspect-ratio:1;border-radius:9px}
+.cell .unit small{display:none}
+.cell.filled{border-style:solid;border-color:transparent;background:none}
+.kv{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:14px}
+.kv h4{margin:0 0 6px;font-size:13px;color:var(--cyan);letter-spacing:.08em}
+.kv p,.kv li{color:var(--dim);font-size:14.5px}
+.kv ul{margin:0;padding-left:18px}
+.item-row{display:flex;gap:8px;flex-wrap:wrap}
+.item{display:flex;align-items:center;gap:8px;background:rgba(9,13,22,.45);border:1px solid var(--line);border-radius:10px;padding:6px 10px 6px 6px;font-weight:700;font-size:14px}
+.item .ic{width:34px;height:34px;border-radius:8px;background:#0a101d;display:grid;place-items:center;overflow:hidden;font-size:12px;color:var(--gold);font-weight:900;flex:none}
+.item .ic img{width:100%;height:100%;object-fit:cover}
+.aug{display:inline-flex;align-items:center;gap:7px;background:rgba(9,13,22,.45);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13.5px;font-weight:700;margin:0 6px 6px 0}
+.aug .ic{width:26px;height:26px;border-radius:50%;background:#0a101d;display:grid;place-items:center;overflow:hidden;font-size:10px;color:var(--cyan);flex:none}
+.aug .ic img{width:100%;height:100%;object-fit:cover}
+/* guide */
+.subtabs{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 6px}
+.subtabs button{background:var(--panel);border:1px solid var(--line);color:var(--dim);font-weight:800;padding:10px 16px;border-radius:999px;min-height:42px}
+.subtabs button.on{background:var(--gold);color:#1d1403;border-color:var(--gold)}
+.champ-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.champ{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:10px;align-items:center}
+.champ .unit{width:52px;flex:none}.champ .unit .tile{width:52px;height:52px}
+.champ .unit small{display:none}
+.champ b{font-size:15px}
+.champ .en{color:var(--faint);font-size:11.5px;font-family:"Chakra Petch"}
+.champ .tr{color:var(--dim);font-size:12px;line-height:1.4}
+.cost-dot{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:900;color:#0a101d;vertical-align:-3px;margin-left:4px}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-size:12.5px;letter-spacing:.05em}
+td{font-family:"Chakra Petch","Noto Sans TC";font-variant-numeric:tabular-nums}
+td:first-child{font-family:"Noto Sans TC";font-weight:700}
+.odds-hot{color:var(--gold);font-weight:700}
+.trait-row{display:flex;gap:12px;align-items:flex-start;padding:13px 0;border-bottom:1px solid var(--line)}
+.trait-row:last-child{border-bottom:0}
+.trait-ic{width:42px;height:42px;border-radius:11px;background:#0a101d;border:1px solid var(--line2);display:grid;place-items:center;overflow:hidden;flex:none;font-weight:900;color:var(--cyan)}
+.trait-ic img{width:78%;height:78%;object-fit:contain}
+.trait-row .th{color:var(--gold);font-weight:900;font-family:"Chakra Petch";white-space:nowrap}
+.trait-row p{margin:2px 0 0;color:var(--dim);font-size:14px}
+.aug-grid{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.aug-chip{display:inline-flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px;font-weight:600}
+.aug-chip .ic{width:26px;height:26px;border-radius:50%;background:#0a101d;display:grid;place-items:center;overflow:hidden;font-size:10px;color:var(--cyan);flex:none}
+.aug-chip .ic img{width:100%;height:100%;object-fit:cover}
+.tier-h{display:flex;align-items:center;gap:10px;margin:22px 0 4px}
+.tier-h .tier-badge{width:38px;height:38px;font-size:18px;border-radius:10px}
+.tier-h span{color:var(--dim);font-size:13px}
+/* builder */
+.builder{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;align-items:start}
+.palette{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:7px;max-height:520px;overflow:auto;padding-right:4px}
+.palette button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 2px;color:var(--dim)}
+.palette button .unit{width:100%}.palette button .unit .tile{width:44px;height:44px;margin:0 auto}
+.palette button.sel{border-color:var(--cyan);box-shadow:0 0 0 1px var(--cyan);color:var(--text)}
+.palette button.placed{opacity:.35}
+.trait-count{display:flex;align-items:center;gap:9px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.trait-count:last-child{border-bottom:0}
+.trait-count .n{font-family:"Chakra Petch";font-weight:700;margin-left:auto}
+.trait-count .on{color:var(--good);font-weight:900;font-size:12px}
+.trait-count .off{color:var(--faint);font-size:12px}
+code.share{display:block;background:#070b13;border:1px solid var(--line);border-radius:10px;padding:12px;word-break:break-all;font-size:12.5px;color:var(--cyan);margin:10px 0}
+/* pricing / faq */
+.price-card{position:relative}
+.price-card.pro{border-color:rgba(242,193,78,.55)}
+.price{font-family:"Chakra Petch";font-size:38px;font-weight:700}
+.price small{font-size:14px;color:var(--dim);font-family:"Noto Sans TC"}
+.feat{list-style:none;margin:14px 0;padding:0;display:grid;gap:9px;color:var(--dim);font-size:14.5px}
+.feat li b{color:var(--text)}
+.feat .y{color:var(--good);font-weight:900}.feat .n{color:var(--faint);font-weight:900}
+details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-bottom:10px}
+summary{font-weight:900;padding:13px 0;cursor:pointer;min-height:44px}
+details p{color:var(--dim);margin:0 0 14px;font-size:14.5px}
+.form-grid{display:grid;grid-template-columns:1fr 130px;gap:10px}
+.form-grid .full{grid-column:1/-1}
+.notice{border:1px solid rgba(25,200,232,.4);background:rgba(25,200,232,.08);border-radius:12px;padding:14px 16px;color:#bfe9f5;font-size:14.5px}
+.formula{background:#070b13;border:1px solid var(--line2);border-radius:12px;padding:18px;font-size:clamp(15px,2.6vw,19px);font-weight:900;text-align:center;line-height:1.9}
+.formula .c1{color:var(--cyan)}.formula .c2{color:var(--gold)}
+.rank-delta{font-family:"Chakra Petch";font-weight:700;font-size:13px;white-space:nowrap}
+.up{color:var(--good)}.down{color:var(--bad)}.same{color:var(--faint)}
+footer{border-top:1px solid var(--line);margin-top:44px;padding:26px 0 8px;color:var(--faint);font-size:13px}
+footer a{color:var(--dim)}
+.bottomnav{display:none}
+.toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--gold);color:#1d1403;font-weight:900;padding:12px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%)}
+@media(max-width:900px){
+.hero,.builder{grid-template-columns:1fr}
+.g3{grid-template-columns:1fr}.g2{grid-template-columns:1fr}
+.kv{grid-template-columns:1fr}
+nav.main{display:none}
+.patch-chip{margin-left:auto}
+.comp{grid-template-columns:44px 1fr}
+.comp-stats{grid-column:2;grid-template-columns:repeat(4,1fr);text-align:left}
+.fit-pill{grid-column:2;justify-self:start}
+.tier-badge{width:42px;height:42px}
+.stat-row{grid-template-columns:repeat(2,1fr)}
+.bottomnav{display:grid;grid-template-columns:repeat(6,1fr);position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(10,14,24,.96);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.bottomnav button{background:none;border:0;color:var(--dim);font-weight:800;font-size:12px;padding:9px 2px 8px;min-height:54px;display:grid;place-items:center;gap:1px}
+.bottomnav button .ic{font-size:17px;line-height:1}
+.bottomnav button.on{color:var(--cyan)}
+.board{gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="wrap topbar-in">
+<div class="brand"><span class="hex">棋</span>棋適配 <small>TFT FIT</small></div>
+<nav class="main" id="mainNav" aria-label="主導覽"></nav>
+<span class="patch-chip">棋組 19 · 19.1c</span>
+</div></header>
+
+<main class="wrap">
+<!-- 總覽 -->
+<section class="page" id="page-home">
+<div class="hero">
+<div>
+<div class="eyebrow">聯盟戰棋個人適配數據站 · 免登入</div>
+<h1>Tier List 是給所有人的，<br><span class="hl">適配分</span>是給<span class="hl2">你的</span>。</h1>
+<p class="lead">OP.GG、MetaTFT 告訴你哪套陣容最強；棋適配再往前一步——用你自己的戰績重排榜單，標出「通用強但你玩不好」和「冷門但你超會玩」，開局前就知道今天該玩哪套。</p>
+<div class="hero-cta">
+<button class="btn" data-go="fit">看個人適配示範</button>
+<button class="btn ghost" data-go="comps">環境 Tier List</button>
+<button class="btn ghost" data-go="builder">Team Builder</button>
+</div>
+<p class="src-line">數據快照：2026-12-11 · 棋組 19（19.1c）· 來源
+<a href="https://op.gg/tft/meta-trends/comps" target="_blank" rel="noopener">OP.GG</a> ×
+<a href="https://www.metatft.com/comps" target="_blank" rel="noopener">MetaTFT</a> 雙來源交叉（白金以上）。
+即時玩家分析即將推出，先用示範玩家看效果。</p>
+</div>
+<div class="card" aria-label="示範玩家">
+<div class="player-head">
+<div class="avatar">🦦</div>
+<div><b>無尾熊 #7143</b> <span class="chip">示範玩家</span><br>
+<span class="rank">金牌 I · 42 LP</span> <span style="color:var(--dim)">台服 · 排名 #13,654（前 13.19%）</span></div>
+</div>
+<div class="stat-row">
+<div class="stat"><b>105</b><span>總場次</span></div>
+<div class="stat"><b>4.22</b><span>平均名次</span></div>
+<div class="stat"><b>56.2%</b><span>前四率</span></div>
+<div class="stat"><b>7.6%</b><span>吃雞率</span></div>
+</div>
+<h3>他的適配前 3 名</h3>
+<div id="homeTop3"></div>
+<p style="color:var(--dim);font-size:13.5px;margin:12px 0 0">通用榜第一名不是他的第一名——重裝戰士是他 49 場、前四率 67.3% 的本命羈絆，適配分把這件事算進去了。</p>
+</div>
+</div>
+
+<h2>今日環境重點（19.1c）</h2>
+<p class="sub">2026-12-11 快照，OP.GG（2,063,486 局）與 MetaTFT（2,618,316 局）交叉共識。</p>
+<div class="grid g3" id="metaHighlights"></div>
+
+<h2>別人有的，我們都有；別人沒有的，是重點</h2>
+<div class="grid g3">
+<div class="card"><h3>環境 Tier List</h3><p style="color:var(--dim);margin:0">12 套主流陣容，平均名次／前四率／吃雞率／選取率，雙來源並列，點進去有站位棋盤、裝備、海克斯、升等節奏。</p></div>
+<div class="card"><h3 style="color:var(--cyan)">個人適配分（獨家）</h3><p style="color:var(--dim);margin:0">環境共識 55% × 你的個人表現 35% ＋ 實用調整，公式完全公開。同一套陣容，對不同玩家的分數不一樣。</p></div>
+<div class="card"><h3>完整圖鑑＋編輯器</h3><p style="color:var(--dim);margin:0">94 名英雄、342 個海克斯分級、裝備合成、羈絆門檻、刷牌機率，還有能即時算羈絆的 Team Builder。</p></div>
+</div>
+</section>
+
+<!-- 陣容 -->
+<section class="page" id="page-comps">
+<div class="eyebrow">陣容</div>
+<h2 style="margin-top:6px">環境 Tier List</h2>
+<p class="sub">棋組 19 · 19.1c · 2026-12-11 快照。數字為 OP.GG 與 MetaTFT 共識平均（單一來源收錄者標示來源）；分級採雙來源較高者，徽章陣容另外標示。點任一套看站位與營運。</p>
+<div class="toolbar">
+<div class="seg" id="tierFilter" role="group" aria-label="分級篩選">
+<button data-tier="ALL" class="on">全部</button><button data-tier="S">S</button><button data-tier="A">A</button><button data-tier="B">B</button>
+</div>
+<label style="color:var(--dim);font-size:14px">排序
+<select id="compSort">
+<option value="avg">平均名次</option><option value="top4">前四率</option>
+<option value="win">吃雞率</option><option value="pick">選取率</option><option value="fit">示範玩家適配分</option>
+</select></label>
+<input type="search" id="compSearch" placeholder="搜尋陣容或英雄…" aria-label="搜尋陣容" style="flex:1;min-width:160px">
+</div>
+<div class="comp-list" id="compList"></div>
+<div id="compDetail"></div>
+</section>
+
+<!-- 個人適配 -->
+<section class="page" id="page-fit">
+<div class="eyebrow">個人適配</div>
+<h2 style="margin-top:6px">同一張榜，換個人就換個排法</h2>
+<p class="sub">下面用示範玩家「無尾熊 #7143」（金牌 I，105 場）的真實戰績示範：切換看看通用榜和他的個人適配榜差多少。</p>
+<div class="toolbar"><div class="seg" id="fitToggle">
+<button data-mode="meta">通用榜（只看環境）</button>
+<button data-mode="fit" class="on">個人適配榜（無尾熊）</button>
+</div></div>
+<div class="card" style="padding:8px 18px"><div id="fitList"></div></div>
+
+<h2>演算法公開，不玩黑箱</h2>
+<div class="formula">適配分 =（<span class="c1">環境共識分 × 55%</span> ＋ <span class="c2">個人適配分 × 35%</span> ＋ 實用調整）× 1.6<br>
+<span style="font-size:13.5px;color:var(--dim);font-weight:500">環境共識分由平均名次／前四率／吃雞率換算；個人適配分看你該羈絆／陣容的前四率與平均名次，並以 場次÷（場次+4）做樣本收縮——打越少場，越不敢亂下結論。實用調整含難度、熱門搶牌、徽章門檻與常用英雄契合。沒有人工置頂、沒有付費加權。</span></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card"><h3>他的本命</h3><p style="color:var(--dim);margin:0">重裝戰士 49 場前四率 <b style="color:var(--text)">67.3%</b>、K/DA 35 場 62.9%。所以重裝艾希、叛徒姬亞娜在他榜上往前衝。</p></div>
+<div class="card"><h3>他的地雷</h3><p style="color:var(--dim);margin:0">古典樂燼是環境最熱門陣容，但他近 30 場玩它平均只有 <b style="color:var(--text)">6.0 名</b>——通用強，他玩不好，適配分直接降名次。</p></div>
+<div class="card"><h3>樣本信心</h3><p style="color:var(--dim);margin:0">每套陣容標示個人樣本信心（高／中／低／無紀錄）。沒打過的陣容不會被假裝成「很適合你」。</p></div>
+</div>
+
+<h2>想算你自己的適配分？</h2>
+<div class="notice" style="margin-bottom:14px">任意玩家即時分析正在開發中（接 Riot 官方 API 後上線）。先留下 Riot ID 加入候補，上線第一時間通知你——公開版不會假裝已經能查。</div>
+<div class="card">
+<form id="waitlistForm" class="form-grid">
+<input type="text" id="wlId" placeholder="Riot ID（例：你的名字#1234）" required aria-label="Riot ID">
+<select id="wlServer" aria-label="伺服器">
+<option value="TW">台服 TW</option><option value="KR">韓服 KR</option><option value="NA">北美 NA</option>
+<option value="EUW">歐西 EUW</option><option value="JP">日服 JP</option><option value="BR">巴西 BR</option>
+<option value="OCE">大洋洲 OCE</option><option value="VN">越南 VN</option><option value="SG">新加坡 SG</option>
+</select>
+<input type="email" id="wlEmail" class="full" placeholder="Email（上線通知用，可不填）" aria-label="Email">
+<div class="full" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+<button class="btn gold" type="submit">產生候補登記文字</button>
+<span style="color:var(--dim);font-size:13.5px">公開版沒有後端，登記文字複製後傳給我們（Discord／Line）即可，不會偷偷存你的資料。</span>
+</div>
+</form>
+<div id="wlOut"></div>
+</div>
+</section>
+
+<!-- 圖鑑 -->
+<section class="page" id="page-guide">
+<div class="eyebrow">圖鑑</div>
+<h2 style="margin-top:6px">棋組 19 完整圖鑑</h2>
+<p class="sub">2026-12-11 查證：英雄費用／羈絆（OP.GG zh-tw × PivotTFT）、海克斯分級（TopMeta 完整 342 個）、裝備（MetaTFT 19.1c 白金以上）、刷牌機率（MetaTFT）。</p>
+<div class="subtabs" id="guideTabs">
+<button data-g="champs" class="on">英雄 94</button>
+<button data-g="items">裝備合成</button>
+<button data-g="augs">海克斯 342</button>
+<button data-g="traits">羈絆門檻</button>
+<button data-g="odds">刷牌機率</button>
+</div>
+<div id="guideBody"></div>
+</section>
+
+<!-- Team Builder -->
+<section class="page" id="page-builder">
+<div class="eyebrow">工具</div>
+<h2 style="margin-top:6px">Team Builder</h2>
+<p class="sub">點選下方英雄，再點棋盤格放上去（再點一次移除）。羈絆即時計算，排好產生分享碼，朋友貼上就能還原你的陣容。</p>
+<div class="builder">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+<h3 style="margin:0">棋盤 <span style="color:var(--dim);font-size:13px" id="boardCount"></span></h3>
+<div style="display:flex;gap:8px">
+<button class="btn ghost" id="boardClear" style="padding:8px 14px;min-height:40px">清空</button>
+<button class="btn" id="boardShare" style="padding:8px 14px;min-height:40px">產生分享碼</button>
+</div>
+</div>
+<div class="board" id="builderBoard" style="max-width:560px"></div>
+<div id="shareOut"></div>
+<div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+<input type="text" id="importCode" placeholder="貼上朋友的分享碼…" style="flex:1;min-width:180px" aria-label="分享碼">
+<button class="btn ghost" id="boardImport">載入陣容</button>
+</div>
+<h3 style="margin-top:20px">羈絆計算</h3>
+<div id="builderTraits"><p style="color:var(--dim);margin:0">還沒放棋子。</p></div>
+</div>
+<div class="card">
+<div class="toolbar" style="margin-top:0">
+<input type="search" id="paletteSearch" placeholder="搜尋英雄…" style="flex:1;min-width:130px" aria-label="搜尋英雄">
+<div class="seg" id="paletteCost">
+<button data-cost="0" class="on">全部</button><button data-cost="1">1</button><button data-cost="2">2</button>
+<button data-cost="3">3</button><button data-cost="4">4</button><button data-cost="5">5</button><button data-cost="7">7</button>
+</div>
+</div>
+<p style="color:var(--dim);font-size:13.5px;margin:0 0 10px" id="paletteHint">先點一位英雄，再點棋盤空格。</p>
+<div class="palette" id="palette"></div>
+</div>
+</div>
+</section>
+
+<!-- Pro -->
+<section class="page" id="page-pro">
+<div class="eyebrow">免費 vs Pro</div>
+<h2 style="margin-top:6px">免費版先用，Pro 版算你的</h2>
+<p class="sub">定價先公開、功能先講清楚。Pro 即將推出，目前不收費、不綁卡——候補名單開放中。</p>
+<div class="grid g2">
+<div class="card price-card">
+<h3>免費版</h3>
+<div class="price">NT$0</div>
+<ul class="feat">
+<li><span class="y">✓</span> 環境 Tier List 與陣容詳情（站位／裝備／海克斯）</li>
+<li><span class="y">✓</span> 完整圖鑑：英雄、裝備、海克斯、羈絆、刷牌機率</li>
+<li><span class="y">✓</span> Team Builder＋分享碼</li>
+<li><span class="y">✓</span> 個人適配前 3 名預覽</li>
+<li><span class="n">—</span> 完整適配排名與分數拆解</li>
+<li><span class="n">—</span> 弱點診斷教練、升段規劃器、撞陣風險</li>
+</ul>
+<button class="btn ghost" data-go="comps">直接開始用</button>
+</div>
+<div class="card price-card pro">
+<span class="chip hot" style="position:absolute;top:16px;right:16px">即將推出</span>
+<h3 style="color:var(--gold)">Pro</h3>
+<div class="price">NT$149<small>／月</small></div>
+<p style="color:var(--dim);margin:2px 0 0">年費 NT$990（約 NT$83／月）</p>
+<ul class="feat">
+<li><span class="y">✓</span> <b>任意玩家個人適配</b>：輸入 Riot ID 即時分析完整排名</li>
+<li><span class="y">✓</span> 弱點診斷教練＋練習任務（輸掉的共同原因）</li>
+<li><span class="y">✓</span> 升段規劃器：還要幾場前四能上鑽石</li>
+<li><span class="y">✓</span> 撞陣風險警示＋替代路線</li>
+<li><span class="y">✓</span> 開局決策助手、一鍵下一場計畫卡</li>
+<li><span class="y">✓</span> 好友對比、適配分享卡</li>
+</ul>
+<button class="btn gold" data-go="fit">加入候補名單</button>
+</div>
+</div>
+<p class="src-line" style="margin-top:16px">依 Riot 第三方工具規範：產品註冊審核通過後才開放收費，且保留完整免費版；付費內容為個人化分析（轉化價值），不販售任何即時對局資訊。</p>
+</section>
+
+<!-- FAQ -->
+<section class="page" id="page-faq">
+<div class="eyebrow">合規與 FAQ</div>
+<h2 style="margin-top:6px">先講清楚，我們不做什麼</h2>
+<div class="notice" style="margin-bottom:18px"><b>合規聲明：</b>棋適配只做賽前陣容推薦與賽後戰績復盤，使用公開的賽後數據。不即時偵查對手、不讀取進行中的對局、不做 overlay、不即時指揮決策——這些 Riot 明文禁止，我們也不碰。</div>
+<div id="faqList"></div>
+<h2>資料來源</h2>
+<div class="card"><ul class="feat" style="margin:0">
+<li>環境陣容：<a href="https://op.gg/tft/meta-trends/comps" target="_blank" rel="noopener">OP.GG</a>（2,063,486 局）× <a href="https://www.metatft.com/comps" target="_blank" rel="noopener">MetaTFT</a>（2,618,316 局），棋組 19／19.1c，白金以上，2026-12-11 快照</li>
+<li>示範玩家戰績：<a href="https://op.gg/tft/summoners/tw/%E7%84%A1%E5%B0%BE%E7%86%8A-7143" target="_blank" rel="noopener">OP.GG 無尾熊 #7143 公開戰績頁</a></li>
+<li>圖鑑：<a href="https://www.pivottft.com/set-19/" target="_blank" rel="noopener">PivotTFT 棋組 19</a>、<a href="https://topmeta.gg/en/augments/" target="_blank" rel="noopener">TopMeta 海克斯</a>、<a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">MetaTFT 刷牌機率</a>、<a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">Riot 官方 19.1 公告</a></li>
+<li>英雄／裝備／海克斯圖示：PivotTFT 公開圖庫與 CommunityDragon，載入失敗時以文字牌顯示</li>
+</ul></div>
+</section>
+
+<footer>
+<b style="color:var(--text)">棋適配 TFT Fit</b> — Tier List 是給所有人的，適配分是給你的。<br>
+數據快照 2026-12-11（棋組 19 · 19.1c），來源 OP.GG × MetaTFT 交叉；版本更新後數字會變，請以遊戲內為準。<br>
+本站為非官方粉絲工具，與 Riot Games 無關；League of Legends、Teamfight Tactics 為 Riot Games 商標。
+</footer>
+</main>
+
+<nav class="bottomnav" id="bottomNav" aria-label="手機導覽"></nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+const DATA = {"champions":[{"nameZh":"伊莉絲","nameEn":"Elise","cost":1,"traitsZh":["電刀流","主唱"],"roleZh":""},{"nameZh":"吶兒","nameEn":"Gnar","cost":1,"traitsZh":["殺五社","炫技射手"],"roleZh":""},{"nameZh":"卡特蓮娜","nameEn":"Katarina","cost":1,"traitsZh":["古典樂","殺戮者"],"roleZh":""},{"nameZh":"慨影","nameEn":"Kayn","cost":1,"traitsZh":["心鋼之聲","殺戮者"],"roleZh":""},{"nameZh":"凱能","nameEn":"Kennen","cost":1,"traitsZh":["True Damage","保鑣"],"roleZh":""},{"nameZh":"柯布柯","nameEn":"Kobuko","cost":1,"traitsZh":["超流行","主唱"],"roleZh":""},{"nameZh":"莉莉亞","nameEn":"Lillia","cost":1,"traitsZh":["K/DA","保鑣"],"roleZh":""},{"nameZh":"妮可","nameEn":"Neeko","cost":1,"traitsZh":["K/DA","安可曲","不世之才（神童）"],"roleZh":""},{"nameZh":"歐拉夫","nameEn":"Olaf","cost":1,"traitsZh":["殺五社","搖滾樂","重裝戰士"],"roleZh":""},{"nameZh":"賽特","nameEn":"Sett","cost":1,"traitsZh":["心鋼之聲","主唱"],"roleZh":""},{"nameZh":"塔里克","nameEn":"Taric","cost":1,"traitsZh":["海灘流行樂","重裝戰士"],"roleZh":"前排"},{"nameZh":"法洛士","nameEn":"Varus","cost":1,"traitsZh":["搖滾樂","安可曲"],"roleZh":""},{"nameZh":"尤娜拉","nameEn":"Yunara","cost":1,"traitsZh":["電刀流","迅捷先鋒"],"roleZh":""},{"nameZh":"希格斯","nameEn":"Ziggs","cost":1,"traitsZh":["超流行","奧術大師","迅捷先鋒"],"roleZh":"主 C（5 等重抽）"},{"nameZh":"柔依","nameEn":"Zoe","cost":1,"traitsZh":["海灘流行樂","奧術大師"],"roleZh":""},{"nameZh":"安妮","nameEn":"Annie","cost":2,"traitsZh":["電刀流","奧術大師","重裝戰士"],"roleZh":"副 C／前排"},{"nameZh":"艾希","nameEn":"Ashe","cost":2,"traitsZh":["海灘流行樂","迅捷先鋒"],"roleZh":"主 C（6 等重抽）"},{"nameZh":"卡蜜兒","nameEn":"Camille","cost":2,"traitsZh":["搖滾樂","殺戮者"],"roleZh":""},{"nameZh":"伊澤瑞爾","nameEn":"Ezreal","cost":2,"traitsZh":["心鋼之聲","安可曲"],"roleZh":""},{"nameZh":"古拉格斯","nameEn":"Gragas","cost":2,"traitsZh":["K/DA","重裝戰士"],"roleZh":""},{"nameZh":"伊羅旖","nameEn":"Illaoi","cost":2,"traitsZh":["Illbeats","主唱"],"roleZh":""},{"nameZh":"賈克斯","nameEn":"Jax","cost":2,"traitsZh":["EDM","保鑣","迅捷先鋒"],"roleZh":"主坦 C（6 等重抽）"},{"nameZh":"卡爾瑟斯","nameEn":"Karthus","cost":2,"traitsZh":["殺五社","奧術大師"],"roleZh":""},{"nameZh":"路西恩","nameEn":"Lucian","cost":2,"traitsZh":["爵士樂","金曲製造機","安可曲"],"roleZh":""},{"nameZh":"露璐","nameEn":"Lulu","cost":2,"traitsZh":["超流行","編舞者"],"roleZh":""},{"nameZh":"拉克絲","nameEn":"Lux","cost":2,"traitsZh":["電刀流","不世之才（神童）"],"roleZh":""},{"nameZh":"納瑟斯","nameEn":"Nasus","cost":2,"traitsZh":["古典樂","保鑣"],"roleZh":""},{"nameZh":"姬亞娜","nameEn":"Qiyana","cost":2,"traitsZh":["True Damage","叛徒"],"roleZh":"主 C（6 等重抽）"},{"nameZh":"烈娜妲","nameEn":"Renata Glasc","cost":2,"traitsZh":["古典樂","編舞者"],"roleZh":""},{"nameZh":"雷尼克頓","nameEn":"Renekton","cost":2,"traitsZh":["海灘流行樂","主唱"],"roleZh":""},{"nameZh":"煞蜜拉","nameEn":"Samira","cost":2,"traitsZh":["古典樂","叛徒","炫技射手"],"roleZh":""},{"nameZh":"瑟菈紛","nameEn":"Seraphine","cost":2,"traitsZh":["Indie"],"roleZh":""},{"nameZh":"崔絲塔娜","nameEn":"Tristana","cost":2,"traitsZh":["超流行","金曲製造機"],"roleZh":""},{"nameZh":"阿姆姆","nameEn":"Amumu","cost":3,"traitsZh":["Emo"],"roleZh":""},{"nameZh":"巴德","nameEn":"Bard","cost":3,"traitsZh":["爵士樂","迅捷先鋒"],"roleZh":""},{"nameZh":"布郎姆","nameEn":"Braum","cost":3,"traitsZh":["Illbeats","重裝戰士"],"roleZh":""},{"nameZh":"布蕾爾","nameEn":"Briar","cost":3,"traitsZh":["電刀流","殺戮者"],"roleZh":""},{"nameZh":"達瑞文","nameEn":"Draven","cost":3,"traitsZh":["Illbeats","炫技射手"],"roleZh":""},{"nameZh":"艾克","nameEn":"Ekko","cost":3,"traitsZh":["True Damage","重裝戰士","不世之才（神童）"],"roleZh":""},{"nameZh":"伊芙琳","nameEn":"Evelynn","cost":3,"traitsZh":["K/DA","叛徒"],"roleZh":""},{"nameZh":"加里歐","nameEn":"Galio","cost":3,"traitsZh":["爵士樂","主唱"],"roleZh":""},{"nameZh":"卡桑帝","nameEn":"K'Sante","cost":3,"traitsZh":["心鋼之聲","保鑣"],"roleZh":"前排（你最常用）"},{"nameZh":"凱莎","nameEn":"Kai'Sa","cost":3,"traitsZh":["K/DA","炫技射手"],"roleZh":""},{"nameZh":"馬爾札哈","nameEn":"Malzahar","cost":3,"traitsZh":["Composer","不世之才（神童）"],"roleZh":""},{"nameZh":"姍娜","nameEn":"Senna","cost":3,"traitsZh":["True Damage","金曲製造機"],"roleZh":""},{"nameZh":"斯溫","nameEn":"Swain","cost":3,"traitsZh":["搖滾樂","奧術大師","主唱"],"roleZh":""},{"nameZh":"星朵拉","nameEn":"Syndra","cost":3,"traitsZh":["海灘流行樂","編舞者"],"roleZh":""},{"nameZh":"泰貝爾","nameEn":"Tibbers","cost":3,"traitsZh":["電刀流","保鑣"],"roleZh":""},{"nameZh":"維爾戈","nameEn":"Viego","cost":3,"traitsZh":["殺五社","編舞者","殺戮者"],"roleZh":"主 C（7 等重抽）"},{"nameZh":"阿璃","nameEn":"Ahri","cost":4,"traitsZh":["K/DA","編舞者"],"roleZh":"主 C（速 8）"},{"nameZh":"亞歷斯塔","nameEn":"Alistar","cost":4,"traitsZh":["Country"],"roleZh":""},{"nameZh":"亞盧妮","nameEn":"Alune","cost":4,"traitsZh":["心鋼之聲","經紀人","不世之才（神童）"],"roleZh":""},{"nameZh":"歐羅拉","nameEn":"Aurora","cost":4,"traitsZh":["電刀流","叛徒"],"roleZh":""},{"nameZh":"蓋倫","nameEn":"Garen","cost":4,"traitsZh":["Synthwave","編舞者"],"roleZh":""},{"nameZh":"葛雷夫","nameEn":"Graves","cost":4,"traitsZh":["海灘流行樂","叛徒"],"roleZh":"主 C（速 8）"},{"nameZh":"燼","nameEn":"Jhin","cost":4,"traitsZh":["古典樂","安可曲"],"roleZh":"主 C（速 8）"},{"nameZh":"吉茵珂絲","nameEn":"Jinx","cost":4,"traitsZh":["電刀流","金曲製造機"],"roleZh":""},{"nameZh":"凱爾","nameEn":"Kayle","cost":4,"traitsZh":["殺五社","迅捷先鋒"],"roleZh":"主 C（速 8）"},{"nameZh":"雷歐娜","nameEn":"Leona","cost":4,"traitsZh":["K/DA","保鑣","經紀人"],"roleZh":"前排（你常用）"},{"nameZh":"洛克","nameEn":"Locke","cost":4,"traitsZh":["搖滾樂","迅捷先鋒"],"roleZh":""},{"nameZh":"梅爾","nameEn":"Mel","cost":4,"traitsZh":["R&B","奧術大師"],"roleZh":"副 C"},{"nameZh":"希瓦娜","nameEn":"Shyvana","cost":4,"traitsZh":["電刀流","主唱"],"roleZh":""},{"nameZh":"瑟雷西","nameEn":"Thresh","cost":4,"traitsZh":["古典樂","主唱"],"roleZh":""},{"nameZh":"汎","nameEn":"Vayne","cost":4,"traitsZh":["搖滾樂","炫技射手"],"roleZh":"主 C（速 8）"},{"nameZh":"悟空","nameEn":"Wukong","cost":4,"traitsZh":["古風"],"roleZh":""},{"nameZh":"剎雅","nameEn":"Xayah","cost":4,"traitsZh":["古風","金曲製造機"],"roleZh":""},{"nameZh":"犽宿","nameEn":"Yasuo","cost":4,"traitsZh":["True Damage","殺戮者"],"roleZh":""},{"nameZh":"犽凝","nameEn":"Yone","cost":4,"traitsZh":["心鋼之聲","殺戮者"],"roleZh":""},{"nameZh":"約瑞科","nameEn":"Yorick","cost":4,"traitsZh":["殺五社","重裝戰士"],"roleZh":"前排"},{"nameZh":"悠咪","nameEn":"Yuumi","cost":4,"traitsZh":["Illbeats","安可曲"],"roleZh":""},{"nameZh":"札克","nameEn":"Zac","cost":4,"traitsZh":["海灘流行樂","重裝戰士"],"roleZh":"前排"},{"nameZh":"阿卡莉（K/DA）","nameEn":"Akali (K/DA)","cost":5,"traitsZh":["K/DA"],"roleZh":""},{"nameZh":"阿卡莉（True Damage）","nameEn":"Akali (True Damage)","cost":5,"traitsZh":["True Damage","Freestyle"],"roleZh":""},{"nameZh":"亞菲利歐","nameEn":"Aphelios","cost":5,"traitsZh":["心鋼之聲"],"roleZh":""},{"nameZh":"蒙多醫生","nameEn":"Dr. Mundo","cost":5,"traitsZh":["Record Mogul","經紀人"],"roleZh":""},{"nameZh":"關","nameEn":"Gwen","cost":5,"traitsZh":["電刀流","Melodic Heart"],"roleZh":""},{"nameZh":"珍娜","nameEn":"Janna","cost":5,"traitsZh":["古風","Windblessed","不世之才（神童）"],"roleZh":""},{"nameZh":"李星","nameEn":"Lee Sin","cost":5,"traitsZh":["古風"],"roleZh":""},{"nameZh":"好運姐","nameEn":"Miss Fortune","cost":5,"traitsZh":["8-Bit","金曲製造機"],"roleZh":""},{"nameZh":"魔鬥凱薩","nameEn":"Mordekaiser","cost":5,"traitsZh":["殺五社"],"roleZh":"主 C（需徽章，速 9）"},{"nameZh":"奈德麗","nameEn":"Nidalee","cost":5,"traitsZh":["Mariachi","編舞者"],"roleZh":""},{"nameZh":"努努和威朗普","nameEn":"Nunu & Willump","cost":5,"traitsZh":["Disco","主唱"],"roleZh":""},{"nameZh":"派克","nameEn":"Pyke","cost":5,"traitsZh":["搖滾樂","叛徒"],"roleZh":""},{"nameZh":"銳兒","nameEn":"Rell","cost":5,"traitsZh":["R&B","Beat Master"],"roleZh":""},{"nameZh":"塔莉雅","nameEn":"Taliyah","cost":5,"traitsZh":["海灘流行樂","安可曲"],"roleZh":""},{"nameZh":"提摩","nameEn":"Teemo","cost":5,"traitsZh":["超流行","Hype Man"],"roleZh":""},{"nameZh":"逆命","nameEn":"Twisted Fate","cost":5,"traitsZh":["探戈","炫技射手"],"roleZh":""},{"nameZh":"菲艾","nameEn":"Vi","cost":5,"traitsZh":["EDM","重裝戰士"],"roleZh":""},{"nameZh":"弗拉迪米爾","nameEn":"Vladimir","cost":5,"traitsZh":["古典樂","奧術大師"],"roleZh":""},{"nameZh":"婕莉","nameEn":"Zeri","cost":5,"traitsZh":["Goth","迅捷先鋒"],"roleZh":""},{"nameZh":"巴龍","nameEn":"Baron Nashor","cost":7,"traitsZh":["One Monster Band"],"roleZh":""},{"nameZh":"洛","nameEn":"Rakan","cost":7,"traitsZh":["Boy Band","編舞者"],"roleZh":""},{"nameZh":"斯米奇","nameEn":"Smeech","cost":7,"traitsZh":["爵士樂","殺戮者"],"roleZh":""},{"nameZh":"索娜","nameEn":"Sona","cost":7,"traitsZh":["Producer","Collab"],"roleZh":""}],"items":[{"nameZh":"石像鬼盤甲","nameEn":"Gargoyle Stoneplate","recipe":["鎖子甲","負極斗篷"],"tier":"S","avgPlace":4.42,"winRate":12.9,"fitZh":"主坦，被多人打時最硬"},{"nameZh":"振奮盔甲","nameEn":"Spirit Visage","recipe":["巨人腰帶","負極斗篷"],"tier":"S","avgPlace":4.29,"winRate":13.6,"fitZh":"主坦，持續回血"},{"nameZh":"精進之矛","nameEn":"Spear of Shojin","recipe":["暴風大劍","女神之淚"],"tier":"S","avgPlace":4.36,"winRate":14.6,"fitZh":"靠技能輸出的主 C（阿璃、賈克斯）"},{"nameZh":"寶石手套","nameEn":"Jeweled Gauntlet","recipe":["大棒","拳套"],"tier":"A","avgPlace":4.32,"winRate":13.6,"fitZh":"法系主 C（凱爾、希格斯、阿璃）"},{"nameZh":"莫雷洛秘典","nameEn":"Morellonomicon","recipe":["巨人腰帶","大棒"],"tier":"A","avgPlace":4.11,"winRate":16.1,"fitZh":"法系副 C，重傷＋灼燒"},{"nameZh":"虛空之杖","nameEn":"Void Staff","recipe":["女神之淚","大棒"],"tier":"A","avgPlace":4.06,"winRate":16.4,"fitZh":"法系陣容破魔防"},{"nameZh":"竊賊手套","nameEn":"Thief's Gloves","recipe":["拳套","拳套"],"tier":"A","avgPlace":3.91,"winRate":17.8,"fitZh":"副 C／過渡，裝備不順時的救星"},{"nameZh":"狂徒鎧甲","nameEn":"Warmog's Armor","recipe":["巨人腰帶","巨人腰帶"],"tier":"A","avgPlace":4.27,"winRate":14.1,"fitZh":"主坦，純血量"},{"nameZh":"冕衛","nameEn":"Crownguard","recipe":["鎖子甲","大棒"],"tier":"A","avgPlace":4.23,"winRate":14.4,"fitZh":"近戰法坦"},{"nameZh":"無盡之刃","nameEn":"Infinity Edge","recipe":["暴風大劍","拳套"],"tier":"A","avgPlace":4.39,"winRate":13.4,"fitZh":"物理主 C（艾希、燼、維爾戈）"},{"nameZh":"最後耳語","nameEn":"Last Whisper","recipe":["反曲弓","拳套"],"tier":"A","avgPlace":4.29,"winRate":13.7,"fitZh":"物理陣容破甲"},{"nameZh":"鬼索的狂暴之刃","nameEn":"Guinsoo's Rageblade","recipe":["反曲弓","大棒"],"tier":"A","avgPlace":4.43,"winRate":11.9,"fitZh":"攻速疊層主 C（凱爾、希格斯）"},{"nameZh":"史特拉克手套","nameEn":"Sterak's Gage","recipe":["暴風大劍","巨人腰帶"],"tier":"A","avgPlace":4.02,"winRate":15.9,"fitZh":"近戰物理 C 保命"},{"nameZh":"打手連枷","nameEn":"Striker's Flail","recipe":["巨人腰帶","拳套"],"tier":"A","avgPlace":4.14,"winRate":14.6,"fitZh":"法系/攻速主 C 增傷"},{"nameZh":"死神之刃","nameEn":"Deathblade","recipe":["暴風大劍","暴風大劍"],"tier":null,"avgPlace":null,"winRate":null,"fitZh":"物理主 C 純攻擊"},{"nameZh":"夜色緣界","nameEn":"Edge of Night","recipe":["暴風大劍","鎖子甲"],"tier":null,"avgPlace":null,"winRate":null,"fitZh":"刺客主 C 保命（姬亞娜、維爾戈）"},{"nameZh":"正義手套","nameEn":"Hand of Justice","recipe":["拳套","女神之淚"],"tier":null,"avgPlace":null,"winRate":null,"fitZh":"物理/法系皆可，吸血增傷"},{"nameZh":"泰坦的決意","nameEn":"Titan's Resolve","recipe":["鎖子甲","反曲弓"],"tier":null,"avgPlace":null,"winRate":null,"fitZh":"前排坦 C（賈克斯）"},{"nameZh":"嗜血者","nameEn":"Bloodthirster","recipe":["暴風大劍","負極斗篷"],"tier":null,"avgPlace":null,"winRate":null,"fitZh":"近戰主 C 吸血護盾"}],"components":["暴風大劍","反曲弓","大棒","女神之淚","鎖子甲","負極斗篷","巨人腰帶","拳套"],"traits":[{"nameZh":"K/DA","thresholds":"3 / 5 / 7 / 10 / 13 / 15★","effectZh":"歌曲效果：減魔力消耗、護盾、攻速、強化、全體暈眩、最大生命傷害，最高升 4 星"},{"nameZh":"重裝戰士","thresholds":"2 / 4 / 6","effectZh":"隨損失生命獲得耐久，越打越硬（你全棋組最強羈絆）"},{"nameZh":"殺戮者","thresholds":"2 / 4 / 6","effectZh":"攻速＋全能吸血，生命越低加成翻倍"},{"nameZh":"保鑣","thresholds":"2 / 4 / 6","effectZh":"全隊 +15 雙防，保鑣自身加成更高"},{"nameZh":"叛徒","thresholds":"2 / 3 / 4 / 5","effectZh":"精準與暴擊，5 件再 +10% 耐久"},{"nameZh":"古典樂","thresholds":"2 / 4 / 6","effectZh":"魅惑敵人並獲得傷害增幅 8% / 20% / 35%"},{"nameZh":"迅捷先鋒","thresholds":"2 / 3 / 4 / 5","effectZh":"全隊 +10% 攻速，迅捷先鋒自身疊層增傷"},{"nameZh":"超流行","thresholds":"2 / 3 / 4 / 5","effectZh":"生命與攻速，Hype 累積給獎勵"},{"nameZh":"心鋼之聲","thresholds":"1 / 3 / 5 / 7","effectZh":"成員給全隊加成，可選 Bias，7 件加成 +120%（你前四率僅 48.6%，慎用）"},{"nameZh":"殺五社","thresholds":"3 / 5 / 7","effectZh":"AD/AP +15% / 35% / 40%（19.1c 增強），處決召喚鬼魂"},{"nameZh":"編舞者","thresholds":"2 / 3 / 4 / 5","effectZh":"前排護盾、後排增傷，編舞者自身加倍"},{"nameZh":"海灘流行樂","thresholds":"3 / 5 / 7","effectZh":"樂器強化相鄰棋子：回血、攻速、回魔"},{"nameZh":"電刀流 Ionic Spark","thresholds":"3 / 5 / 7 / 10","effectZh":"粉絲送禮，生命與個人化禮物，5 件 19.1c 增強至 25%"},{"nameZh":"經紀人","thresholds":"2 / 3 / 4","effectZh":"聚光燈格上的棋子獲得加成"},{"nameZh":"不世之才（神童）","thresholds":"2 / 3 / 4 / 5","effectZh":"全隊回魔"},{"nameZh":"搖滾樂","thresholds":"3 / 4 / 5 / 7","effectZh":"召喚 Infernal Idol 助戰"},{"nameZh":"炫技射手（神射手）","thresholds":"2 / 3 / 4","effectZh":"普攻彈射 22% / 30% / 2×30%"}],"shopOdds":[{"level":2,"odds":[100,0,0,0,0]},{"level":3,"odds":[75,25,0,0,0]},{"level":4,"odds":[55,30,15,0,0]},{"level":5,"odds":[45,33,20,2,0]},{"level":6,"odds":[30,40,25,5,0]},{"level":7,"odds":[16,30,43,10,1]},{"level":8,"odds":[15,20,32,30,3]},{"level":9,"odds":[10,17,25,33,15]},{"level":10,"odds":[5,10,20,40,25]},{"level":11,"odds":[1,2,12,50,35]}],"pool":[{"cost":1,"copies":30,"champions":15},{"cost":2,"copies":25,"champions":18},{"cost":3,"copies":18,"champions":16},{"cost":4,"copies":10,"champions":22},{"cost":5,"copies":9,"champions":23}],"augmentTiers":[{"tier":"S","names":["All That Shimmers","All That Shimmers+","Big Grab Bag","Birthday Present","Build A Bud","Buried Treasures III","Champ Delivery+","Champ Delivery++","Champion Airdrop","Cloning","Commerce Core","Dancin' n' Prancin'","Electrocharge","Electrocharge II","Exclusive Customization","Flexible","Good FOURtune","Hard Bargain","Immortalized in Theater","Invested++","Jeweled Lotus II","K/DA Prismatic Tour","K/DA Prismatic Tour+","Mad Science","Min-Max","Missed Connections","Money Monsoon","Our Hearts Aligned","Pilfer","Piñata","Pyramid Scheme","Radiant Rascal","Renegade Circlet","Royalties","Shopping Spree","Star of the Show","Strange Duet III","TONS of Stats!","Tactician's Kitchen","The Trait Tree+","Trait Ladder","True Damage Circlet","True Damage Crown","U.R.F","Upward Mobility","Urf's Grab Bag","Worth the Wait","Worth the Wait II"]},{"tier":"A","names":["3/4 Time","4/4 Time","Advanced Loan","Advanced Loan+","Backline Blueprint","Backup Bows","Band of Thieves II","Band of Thieves II+","Band of Thieves II++","Baron's Lair","Battle of the Bands","Beach Pop Crown","Bundle o' Shrooms II","Carve a Path","Celestial Blessing III","Champ Delivery","Cheat Code III","Choreographer Crown","Classical Circlet","Classical Crown","Cognitive Overload","Comeback Story","Component Quest","Construct a Companion","Cooking Pot","Cybernetic Implants","Death by a Thousand Cuts","Espresso","Extra Buckles","FOURcing","Feeling Lucky+","Flowing Tears","Frontline Foundation","Giant and Mighty","Gilded Steel","Heroic Grab Bag++","Hitmaker Crown","Hold the Line","Illbeats Circlet","Illbeats Crown","Invested+","Investment Strategy","Investment Strategy II","Jazz Circlet","Jazz Crown","Jeweled Lotus","Knowledge Download II","Late Game Scaling","Legion Of Threes","Level Up!","Lifeguard on Duty","Light up the Sky","Makeshift Armor II","One Buff Two Buff","Patience Is A Virtue","Patient Study","Plot Armor","Prismatic Destiny+","Radiant Relics","Recombobulator","Renegade Crown","Reunion Show II","Rock Circlet","Slayer Circlet","Slice of Life","Solo Plate","Soul Awakening","Speedy Double Kill","Spirit Of Redemption","Spreading Roots","Spreading Roots+","Sweet Treats","Swiftstriker Circlet","Swiftstriker Crown","Three Steps Ahead","Time Skip","Trade Sector","Trade Sector+","Twin Guardians","Verticality III","We Stick Together"]},{"tier":"B","names":["Arcane Viktor-y","Arcanist Circlet","Arcanist Crown","Armed and Generous","Ascension","Band of Thieves","Beach Pop Circlet","Belt Overflow","Beltsmith II","Birthday Reunion","Bite Marks","Blind Box II","Bodyguard Training","Booster Pack++","Branching Out","Branching Out+","Calculated Loss","Caretaker's Ally","Caretaker's Favor","Caster Apprentice","Celestial Blessing II","Choreographer Circlet","Crafted Crafting","Crit Rune+","Cybernetic Uplink","Deadlier Caps","Dig on This","Double Trouble","Duo Queue","Epoch","Epoch+","Fighter Apprentice","Forge A Friend","Forged In Strength","Golden Gamble","Golden Gamble+","Golden Gamble++","Good For Something","Group Hug","Group Hug II","He's Electric","Heart of Steel","Heartsteel Circlet","Heartsteel Crown","Heartsteel Prismatic Tour","Heartsteel Prismatic Tour+","Hedge Fund","Heroic Grab Bag+","Hitmaker Circlet","Infinity Protection","Ionic Spark Circlet","Ionic Spark Prismatic Tour+","Iron Assets","Item Grab Bag","Keeping Tempo","Kick Start","Kingslayer","Knowledge Download","Latent Forge","Living Forge","Luxury Subscription","Makeshift Armor","Management Track","Marksman Apprentice","Max Build","Money Hungry+","Nesting Anvils","Nesting Anvils+","One Twos Three","One, Two, Five!","Pandora's Items II+","Pandora's Items II++","Pandora's Items III","Pentakill Prismatic Tour","Portable Forge","Prismatic Destiny","Punch Line","Rock All Nite","Rock Crown","Rolling For Days","Salvage Bin+","Seraphim's Staff","Shimmerscale Essence","Silver Destiny","Silver Destiny++","Silver Spoon","Slammin'+","Slayer Crown","Small Grab Bag","Solo Leveling","Staffsmith","Staffsmith II","Star Power","Stats On Stats","Stats On Stats II","Strange Duet II","Submit to the Pit","Sword Overflow","Swordsmith II","Tank Apprentice","Team Building","The Drop II","The Immortal Journey","The Tower","The Trait Tree","Tibbers! I Can't See the Stage","Tons of Stats!","Verticality","Verticality II","Wand Overflow","Warpath","World Tour","reroll.exe"]},{"tier":"C","names":["Armor Stand","Beltsmith","Big Solo","Blind Box","Booster Pack","Booster Pack+","Call To Chaos","Called Shot","Capital Gains","Capital Gains II","Celestial Blessing","Chalice of Power","Cheat Code","Cheat Code II","Clear Mind","Cluttered Mind","Corrosion","Cry Me A River","Dance Party","Deadlier Blades","Dummify","Epic Rolldown","Expected Unexpectedness","Expedition","Find Your Center","Focused Fire","Forever Burning Brighter","Gathering Storm","Glass Cannon II","Gold Destiny","Gold Destiny+","Healing Orbs II","Heroic Grab Bag","High Rolling","Ionic Spark Crown","Ionic Spark Prismatic Tour","It's Me, Baby","K/DA Circlet","Magic Roll","Money Hungry","NO SCOUT NO PIVOT","Pandora's Box","Pandora's Items","Pandora's Items II","Partial Ascension","Pentakill Circlet","Pentakill Crown","Pentakill Prismatic Tour+","Prismatic Ticket","Promised Protection","Quick Streaks","Randuin's Omen","Rare Collection","Replication","Reunion Show","Salvage Bin","Silver Destiny+","Slammin'","Slightly Magic Roll","Stakeholder Management","Stakeholder Management+","Strange Duet","Swordsmith","The Drop","True Damage Prismatic Tour","Weight The Worth","Woven Magic","Young and Wild and Free","Zeke's Herald","Zz'Rot Portal"]},{"tier":"D","names":["Aim High","Augmented Power","Axe Crescendo","Bonus Gifts","Bonus Gifts+","Booster Box","Boxing Lessons","Cursed Crown","Deathbringer","Duplicator Deal","Early Learnings","Fighter Flight","Fighter Flight II","Future Focused","Glass Cannon","Healing Orbs","Hustler","K/DA Crown","Late Game Specialist","Lucky Gloves","Lucky Gloves+","Management Track+","Pain into Passion","Pandora's Bench","Running Wild","Sacrificial Dummy","Small Squad","The Golden Dragon","The Golden Egg","Unearthed Treasure"]}],"augmentNote":"S 48 / A 81 / B 113 / C 70 / D 30。注意：PivotTFT 的評級口徑差異很大（354 個、S 僅 17 個，例如 Epic Rolldown 在 PivotTFT 是 S、在 TopMeta 是 C），本圖鑑採單一來源 TopMeta 完整分級，不混用。","compGuides":{"juggernaut-ashe":{"carryItemsZh":["無盡之刃","最後耳語","死神之刃"],"augments":["Beach Pop Emblem","Juggernaut Emblem","Rolling For Days"],"positioningZh":"艾希放後排角落，札克、塔里克、約瑞科站前排吸傷；安妮、露璐中排給增益。","transitionZh":"前期用海灘流行樂/重裝戰士低費前排搭艾希或任意物理輸出過渡，6 等慢刷追三星艾希與安妮。"},"classical-jhin":{"carryItemsZh":["無盡之刃","最後耳語","死神之刃"],"augments":["Immortalized in Theater","Solo Plate","Good FOURtune"],"positioningZh":"燼後排角落，卡桑帝、納瑟斯、加里歐前排；梅爾、瑟雷西中後排保護主 C。","transitionZh":"前期古典樂低費＋強勢前排保血，快速升 8 找燼與四費前排，裝備先合物理三件套給過渡輸出。"},"swiftstriker-kayle":{"carryItemsZh":["寶石手套","鬼索的狂暴之刃","打手連枷"],"augments":["Epic Rolldown","Big Grab Bag","Wand Overflow"],"positioningZh":"凱爾後排安全側，約瑞科、歐拉夫、斯溫前排；梅爾、巴德中排。","transitionZh":"前期迅捷先鋒/殺五社低費過渡存錢，8 等大刷凱爾與四費體系，血量健康再衝 9 補五費。"},"hyperpop-ziggs":{"carryItemsZh":["鬼索的狂暴之刃","寶石手套","打手連枷"],"augments":["Trade Sector","reroll.exe","Prismatic Ticket"],"positioningZh":"希格斯後排角落，柯布柯、蓋倫、斯溫前排，瑟菈紛、露璐中排給攻速與護盾。","transitionZh":"5 等慢刷追三星希格斯、柯布柯，超流行牌順就定陣；裝備先給希格斯攻速與法爆。"},"renegade-qiyana":{"carryItemsZh":["正義手套","夜色緣界","死神之刃"],"augments":["High Rolling","Cloning","Commerce Core"],"positioningZh":"姬亞娜側翼切後排，古拉格斯、卡桑帝前排，伊芙琳同側配合收割。","transitionZh":"前期叛徒/K/DA 低費過渡，6 等慢刷三星姬亞娜與伊芙琳；你自己的 K/DA 混搭版本實測更順。"},"bodyguard-jax":{"carryItemsZh":["泰坦的決意","精進之矛","嗜血者"],"augments":["Trade Sector","Cooking Pot","Trade Sector+"],"positioningZh":"賈克斯前排偏側吃傷害疊泰坦，保鑣全員前排成牆，瑟菈紛後排。","transitionZh":"前期保鑣低費前排＋任意輸出，6 等慢刷三星賈克斯；裝備優先泰坦與吸血讓他站得住。"},"slayer-viego":{"carryItemsZh":["無盡之刃","正義手套","夜色緣界"],"augments":["Fighter Flight II","Solo Plate","Cybernetic Implants"],"positioningZh":"維爾戈中前排側翼進場收割，阿姆姆、布蕾爾前排，犽宿犽凝同側。","transitionZh":"前期殺戮者/殺五社低費過渡，7 等刷三星維爾戈；沒三星前別硬衝人口。"},"choreographer-ahri":{"carryItemsZh":["寶石手套","精進之矛","打手連枷"],"augments":["Choreographer Emblem","Manager Emblem","Rolling For Days"],"positioningZh":"阿璃後排中間吃編舞者加成，蓋倫、雷歐娜、卡桑帝前排，亞盧妮中排。","transitionZh":"前期 K/DA/法師低費過渡，快速升 8 找阿璃；你 K/DA 版本前四率明顯高於編舞者版本，優先走 K/DA。"},"pentakill-mordekaiser":{"carryItemsZh":["鬼索的狂暴之刃","夜色緣界","嗜血者"],"augments":["Pentakill Prismatic Tour","Pentakill Prismatic Tour+","Gathering Storm"],"positioningZh":"魔鬥凱薩中後排進場收割，約瑞科、歐拉夫前排，梅爾帶殺五社徽章湊 8 殺五社；凱爾後排安全側。","transitionZh":"前期吶兒＋歐拉夫＋卡爾瑟斯湊 3 殺五社，搭安妮/塔里克前排，5 等補維爾戈；二星歐拉夫/卡爾瑟斯/吶兒累積星級解鎖魔鬥凱薩（需 9 個殺五社星級）。沒徽章不要硬湊。"},"juggernaut-vayne":{"carryItemsZh":["鬼索的狂暴之刃","Kraken's Fury","最後耳語"],"augments":["Bonus Gifts","Bodyguard Training","Sword Overflow"],"positioningZh":"札克、約瑞科、塔里克、歐拉夫前排成牆，派克側翼，葛雷夫中排，汎後排角落。","transitionZh":"前期吶兒＋重裝戰士（歐拉夫/塔里克）物理開局，裝備先合物理/坦裝拚連勝；7 等解鎖汎（需 5 個搖滾/炫技射手星級），8 等大刷汎二星。"},"beachpop-graves":{"carryItemsZh":["正義手套","史特拉克手套","最後耳語"],"augments":["Retribution","Beach Pop Crown","Beach Pop Circlet"],"positioningZh":"葛雷夫在前排後方輸出，札克主坦吸傷，塔莉雅受保護放技能，派克側翼收割。","transitionZh":"海灘流行樂連勝開局，法裝給柔依、坦裝給塔里克、物理裝給過渡輸出；7 等解鎖札克，8 等刷 7 海灘流行樂與葛雷夫/札克二星。需要海灘流行樂徽章，沒徽章不硬走。"},"trickshot-vayne":{"carryItemsZh":["鬼索的狂暴之刃","Kraken's Fury","無盡之刃"],"augments":["Espresso","Speedy Double Kill","It's Me, Baby"],"positioningZh":"汎後排角落，逆命貼著汎站（探戈標記最近隊友 +15% 攻速），札克、約瑞科、布郎姆前排。","transitionZh":"前期卡爾瑟斯＋歐拉夫＋吶兒 3 殺五社搭塔里克，5 等補達瑞文湊 2 炫技射手，6 等布郎姆，7 等約瑞科換下卡爾瑟斯；8 等刷汎/札克/約瑞科二星。"}},"patchNotes":[{"title":"19.1（12/2）棋組 19 Prismatic Tour 上線","lines":["94 名英雄；7→8 等經驗 56 → 60，速 8 成本變高","Stage 2 全 2 費選秀移除，前期節奏改變","Advanced Loan 22 → 24 金；Bonus Gifts 25% → 35%"]},{"title":"19.1b 熱修","lines":["削弱：Collab 獎勵下調；瑟菈紛三星 1240 → 1160 AP；阿璃狐火 28/42 → 27/40；娑娜 K/DA 回魔 30 → 22","增強：凱爾每劍 42/63 → 45/68 AP；犽凝主目標占比 50% → 60%、傷害上調"]},{"title":"19.1c（12/8 平衡）","lines":["羈絆：K/DA 三星減魔耗 10% → 8%（削）；電刀流 5 件 22% → 25%、殺五社 15/30/35% → 15/35/40%（增強）；IllBeats 分貝調整","增強：伊羅旖、凱莎、悟空、犽凝（終擊 200/300 → 235/350）、阿卡莉、關、魔鬥凱薩（生命 1200 → 1250）、李星","削弱：蓋倫護盾 50% → 40%；汎減傷 50% → 40%；婕莉破甲 40% → 35%；斯米奇大幅下調；逆命獎勵下調；收藏家掉金 33% → 25%","對你的影響：殺五社與電刀流變強、K/DA 略削但你玩 K/DA 本來就順；汎陣容被削，推薦權重已反映在環境分"]}],"champIcon":{"Ahri":"ahri.webp","Akali (K/DA)":"akali_kda.webp","Akali (True Damage)":"akali_truedamage.webp","Alistar":"alistar.webp","Alune":"alune.webp","Amumu":"amumu.webp","Annie":"annie.webp","Aphelios":"aphelios.webp","Ashe":"ashe.webp","Aurora":"aurora.webp","Bard":"bard.webp","Baron Nashor":"baronnashor.webp","Braum":"braum.webp","Briar":"briar.webp","Camille":"camille_.webp","Dr. Mundo":"drmundo.webp","Draven":"draven.webp","Ekko":"ekko.webp","Elise":"elise.webp","Evelynn":"evelynn.webp","Ezreal":"ezreal.webp","Galio":"galio.webp","Garen":"garen.webp","Gnar":"gnar.webp","Gragas":"gragas.webp","Graves":"graves.webp","Gwen":"gwen.webp","Illaoi":"illaoi.webp","Janna":"janna.webp","Jax":"jax.webp","Jhin":"jhin.webp","Jinx":"jinx.webp","K'Sante":"ksante.webp","Kai'Sa":"kaisa.webp","Karthus":"karthus.webp","Katarina":"katarina.webp","Kayle":"kayle.webp","Kayn":"kayn.webp","Kennen":"kennen.webp","Kobuko":"kobuko.webp","Lee Sin":"leesin.webp","Leona":"leona.webp","Lillia":"lillia.webp","Locke":"locke.webp","Lucian":"lucian.webp","Lulu":"lulu.webp","Lux":"lux.webp","Malzahar":"malzahar.webp","Mel":"mel.webp","Miss Fortune":"missfortune.webp","Mordekaiser":"mordekaiser.webp","Nasus":"nasus.webp","Neeko":"neeko.webp","Nidalee":"nidalee.webp","Nunu &amp; Willump":"nunu.webp","Olaf":"olaf.webp","Pyke":"pyke.webp","Qiyana":"qiyana.webp","Rakan":"rakan.webp","Rell":"rell.webp","Renata Glasc":"renataglasc.webp","Renekton":"renekton.webp","Samira":"samira.webp","Senna":"senna.webp","Seraphine":"seraphine.webp","Sett":"sett.webp","Shyvana":"shyvana.webp","Smeech":"smeech.webp","Sona":"sona.webp","Swain":"swain.webp","Syndra":"syndra.webp","Taliyah":"taliyah.webp","Taric":"taric.webp","Teemo":"teemo.webp","Thresh":"thresh.webp","Tibbers":"tibbers.webp","Tristana":"tristana.webp","Twisted Fate":"twisted_fate.webp","Varus":"varus.webp","Vayne":"vayne.webp","Vi":"vi.webp","Viego":"viego.webp","Vladimir":"vladimir.webp","Wukong":"wukong.webp","Xayah":"xayah.webp","Yasuo":"yasuo.webp","Yone":"yone.webp","Yorick":"yorick.webp","Yunara":"yunara.webp","Yuumi":"yuumi.webp","Zeri":"zeri.webp","Ziggs":"ziggs.webp","Zoe":"zoe.webp"},"traitIcon":{"Arcanist":"arcanist.webp","Bodyguard":"bodyguard.webp","Choreographer":"choreographer.webp","Classical":"virtuoso.webp","Collab":"collab.webp","Composer":"composer.webp","Country":"country.webp","Disco":"disco.webp","EDM":"edm.webp","Encore":"encore.webp","Freestyle":"freestyle.webp","Frontman":"frontman.webp","Gu Feng":"heavenscale.webp","Heartsteel":"heartsteel.webp","Hitmaker":"hitmaker.webp","Hype Man":"hypeman.webp","Hyperpop":"hyperpop.webp","Illbeats":"illbeats.webp","Indie":"indie.webp","Jazz":"jazz.webp","Juggernaut":"juggernaut.webp","K/DA":"kda.webp","Manager":"manager.webp","Mariachi":"mariachi.webp","Melodic Heart":"melodicheart.webp","One Monster Band":"onemonsterband.webp","Pentakill":"pentakill.webp","Prodigy":"prodigy.webp","Producer":"producer.webp","R&B":"rnb.webp","Renegade":"renegade.webp","Rising Star":"risingstar.webp","Rock":"rock.webp","Slayer":"slayer.webp","Superstar":"superstar.webp","Swiftstriker":"swiftstriker.webp","Synthwave":"synchmancer.webp","Trickshot":"trickshot.webp","True Damage":"truedamage.webp","Windblessed":"windblessed.webp"},"traitZhEn":{"重裝戰士":"Juggernaut","殺戮者":"Slayer","保鑣":"Bodyguard","叛徒":"Renegade","古典樂":"Classical","迅捷先鋒":"Swiftstriker","超流行":"Hyperpop","心鋼之聲":"Heartsteel","殺五社":"Pentakill","編舞者":"Choreographer","海灘流行樂":"Beach Pop","電刀流":"Ionic Spark","電刀流 Ionic Spark":"Ionic Spark","經紀人":"Manager","不世之才（神童）":"Prodigy","搖滾樂":"Rock","炫技射手":"Trickshot","炫技射手（神射手）":"Trickshot","主唱":"Frontman","安可曲":"Encore","奧術大師":"Arcanist","金曲製造機":"Hitmaker","爵士樂":"Jazz","古風":"Gu Feng"},"traitEmblem":{"Beach Pop":"oceansong19-emblem.webp","Ionic Spark":"ionicspark19-emblem.webp"},"augIcon":{"3/4 Time":"DA_ThreeFourTime.webp","4/4 Time":"DA_FourFourTime.webp","Advanced Loan":"DA_AdvancedLoan.webp","Advanced Loan+":"DA_AdvancedLoanPlus.webp","Aim High":"DA_19_AimHigh.webp","All That Shimmers":"DA_AllThatShimmers.webp","All That Shimmers+":"DA_AllThatShimmers+.webp","Arcane Viktor-y":"DA_ArcaneViktory.webp","Arcanist Circlet":"DA_19_ArcanistCirclet.webp","Arcanist Crown":"DA_19_ArcanistCrown.webp","Armed and Generous":"DA_ArmedAndGenerous.webp","Armor Stand":"DA_ArmorStand.webp","Ascension":"DA_Ascension.webp","Augmented Power":"DA_AugmentedPower.webp","Axe Crescendo":"DA_Olaf19_HeroAugment.webp","Backline Blueprint":"DA_BacklineBlueprint.webp","Backup Bows":"DA_BackupBows.webp","Band of Thieves":"DA_BandOfThieves.webp","Band of Thieves II":"DA_BandOfThievesII.webp","Band of Thieves II+":"DA_BandOfThievesIIPlus.webp","Band of Thieves II++":"DA_BandOfThievesIIPlusPlus.webp","Baron's Lair":"DA_BaronsLair.webp","Battle of the Bands":"DA_BattleOfTheBands.webp","Beach Pop Circlet":"DA_19_OceanSongCirclet.webp","Beach Pop Crown":"DA_19_OceanSongCrown.webp","Belt Overflow":"DA_BeltOverflow.webp","Beltsmith":"DA_BeltSmith1.webp","Beltsmith II":"DA_BeltSmith2.webp","Big Grab Bag":"DA_BigGrabBag.webp","Big Solo":"DA_Augment19_Heartsteel_BigSolo.webp","Birthday Present":"DA_BirthdayPresent.webp","Birthday Reunion":"DA_BirthdayReunion.webp","Bite Marks":"DA_Elise19_HeroAugment.webp","Blind Box":"DA_BlindBox.webp","Blind Box II":"DA_BlindBoxII.webp","Blind Box II+":"DA_BlindBoxIIPlus.webp","Blind Box+":"DA_BlindBoxPlus.webp","Blind Box++":"DA_BlindBoxPlusPlus.webp","Bodyguard Training":"DA_BodyguardTraining.webp","Bonus Gifts":"DA_BonusGift.webp","Bonus Gifts+":"DA_BonusGiftPlus.webp","Booster Box":"DA_BoosterBox.webp","Booster Pack":"DA_BoosterPack.webp","Booster Pack+":"DA_BoosterPackPlus.webp","Booster Pack++":"DA_BoosterPackPlusPlus.webp","Boxing Lessons":"DA_BoxingLessons.webp","Branching Out":"DA_BranchingOut.webp","Branching Out+":"DA_BranchingOutPlus.webp","Build A Bud":"DA_BuildABud.webp","Bundle o' Shrooms":"DA_BundleOShroomsSilver.webp","Bundle o' Shrooms II":"DA_BundleOShroomsGold.webp","Buried Treasures III":"DA_BuriedTreasuresIII.webp","Calculated Loss":"DA_CalculatedLoss.webp","Call To Chaos":"DA_CallToChaos.webp","Called Shot":"DA_CalledShot.webp","Capital Gains":"DA_CapitalGainsI.webp","Capital Gains II":"DA_CapitalGainsII.webp","Caretaker's Ally":"DA_CaretakersAlly.webp","Caretaker's Favor":"DA_CaretakersFavor.webp","Carve a Path":"DA_CarveAPath.webp","Caster Apprentice":"DA_CasterApprentice.webp","Celestial Blessing":"DA_CelestialBlessingI.webp","Celestial Blessing II":"DA_CelestialBlessingII.webp","Celestial Blessing III":"DA_CelestialBlessingIII.webp","Chalice of Power":"DA_ChaliceOfPowerAugment.webp","Champ Delivery":"DA_ChampDelivery.webp","Champ Delivery+":"DA_ChampDeliveryPlus.webp","Champ Delivery++":"DA_ChampDeliveryPlusPlus.webp","Champion Airdrop":"DA_ChampionAirdrop.webp","Cheat Code":"DA_CheatCode.webp","Cheat Code II":"DA_CheatCodeGold.webp","Cheat Code III":"DA_CheatCodePrismatic.webp","Choreographer Circlet":"DA_19_ChoreographerCirclet.webp","Choreographer Crown":"DA_19_ChoreographerCrown.webp","Classical Circlet":"DA_19_VirtuososCirclet.webp","Classical Crown":"DA_19_VirtuososCrown.webp","Clear Mind":"DA_ClearMind.webp","Cloning":"DA_Cloning.webp","Cluttered Mind":"DA_ClutteredMind.webp","Cognitive Overload":"DA_CognitiveOverload.webp","Comeback Story":"DA_ComebackStory.webp","Commerce Core":"DA_CommerceCore.webp","Component Buffet":"DA_ComponentBuffet.webp","Component Quest":"DA_ComponentQuest.webp","Construct a Companion":"DA_ConstructACompanion.webp","Cooking Pot":"DA_CookingPot.webp","Corrosion":"DA_Corrosion.webp","Counting Stars":"DA_CraftedCrafting.webp","Crit Rune":"DA_CritQuintessence.webp","Crit Rune+":"DA_CritQuintessencePlus.webp","Cry Me A River":"DA_CryMeARiver.webp","Cursed Crown":"DA_CursedCrown.webp","Cybernetic Implants":"DA_CyberneticImplants_Gold.webp","Cybernetic Uplink":"DA_CyberneticUplink_Gold.webp","Dance Party":"DA_Choreographer19_DanceParty.webp","Dancin' n' Prancin'":"DA_Lillia19_HeroAugment.webp","Deadlier Blades":"DA_DeadlierBlades.webp","Deadlier Caps":"DA_DeadlierCaps.webp","Death by a Thousand Cuts":"DA_Swiftstriker19_DeathByAThousandCuts.webp","Deathbringer":"DA_DemonVision19_Deathbringer.webp","Dig on This":"DA_Jazz19_DigOnThis.webp","Double Trouble":"DA_DoubleTrouble.webp","Dummify":"DA_Dummify.webp","Duo Queue":"DA_DuoQueue.webp","Duplicator Deal":"DA_DuplicatorDeal.webp","Early Learnings":"DA_EarlyLearnings.webp","Electrocharge":"DA_ElectrochargeI.webp","Electrocharge II":"DA_ElectrochargeII.webp","Epic Rolldown":"DA_EpicRolldown.webp","Epoch":"DA_Epoch.webp","Epoch+":"DA_EpochPlus.webp","Espresso":"DA_ThatsThatEspresso.webp","Exclusive Customization":"DA_ExclusiveCustomization.webp","Expected Unexpectedness":"DA_ExpectedUnexpectedness.webp","Expedition":"DA_Expedition.webp","Extra Buckles":"DA_ExtraBuckles.webp","FOURcing":"DA_18_FOURcing.webp","Feeling Lucky":"DA_FeelingLucky.webp","Feeling Lucky+":"DA_FeelingLuckyPlus.webp","Fighter Apprentice":"DA_FighterApprentice.webp","Fighter Flight":"DA_FighterFlight.webp","Fighter Flight II":"DA_FighterFlightII.webp","Find Your Center":"DA_FindYourCenter.webp","Flexible":"DA_Flexible.webp","Flowing Tears":"DA_FlowingTears.webp","Focused Fire":"DA_FocusedFire.webp","Forever Burning Brighter":"DA_IonicSpark19_ForeverBurningBrighter.webp","Forge A Friend":"DA_ForgedInStrength.webp","Frontline Foundation":"DA_FrontlineFoundation.webp","Future Focused":"DA_FutureFocused.webp","Gain 21 Gold":"DA_GainGold.webp","Gain 28 Gold":"DA_GainGoldPlus.webp","Gathering Storm":"DA_Pentakill19_GatheringStorm.webp","Giant and Mighty":"DA_GiantAndMighty.webp","Gilded Steel":"DA_GildedSteel.webp","Glass Cannon":"DA_GlassCannon_Silver.webp","Glass Cannon II":"DA_GlassCannon_Gold.webp","Gold Destiny":"DA_GoldDestiny.webp","Gold Destiny+":"DA_GoldDestinyPlus.webp","Golden Gamble":"DA_GoldenGamble.webp","Golden Gamble+":"DA_GoldenGamblePlus.webp","Golden Gamble++":"DA_GoldenGamblePlusPlus.webp","Good FOURtune":"DA_GoodFOURtune.webp","Good For Something":"DA_GoodForSomethingI.webp","Group Hug":"DA_GroupHugI.webp","Group Hug II":"DA_GroupHugII.webp","Hard Bargain":"DA_HardBargain.webp","Hard Commit":"DA_HealingOrbsI.webp","He's Electric":"DA_Kennen19_HeroAugment.webp","Healing Orbs II":"DA_HealingOrbsII.webp","Heart of Steel":"DA_HeartOfSteel.webp","Heartsteel Circlet":"DA_19_HeartsteelCirclet.webp","Heartsteel Crown":"DA_19_HeartsteelCrown.webp","Heartsteel Prismatic Tour":"DA_19_HeartsteelPrismaticTour.webp","Heartsteel Prismatic Tour+":"DA_19_HeartsteelPrismaticTourPlus.webp","Hedge Fund":"DA_HedgeFund.webp","Heroic Grab Bag":"DA_HeroicGrabBag.webp","Heroic Grab Bag+":"DA_HeroicGrabBagPlus.webp","Heroic Grab Bag++":"DA_HeroicGrabBagPlusPlus.webp","High Rolling":"DA_Renegade19_HighRolling.webp","Hitmaker Circlet":"DA_19_HitmakerCirclet.webp","Hitmaker Crown":"DA_19_HitmakerCrown.webp","Hold the Line":"DA_HoldTheLine.webp","Hustler":"DA_Hustler.webp","Illbeats Circlet":"DA_19_IllBeatsCirclet.webp","Illbeats Crown":"DA_19_IllBeatsCrown.webp","Immortalized in Theater":"DA_Classical19_CombatAugment.webp","Infinity Protection":"DA_InfinityProtection.webp","Invested+":"DA_InvestedPlus.webp","Invested++":"DA_InvestedPlusPlus.webp","Investment Strategy":"DA_InvestmentStrategyI.webp","Investment Strategy II":"DA_InvestmentStrategy.webp","Ionic Spark Circlet":"DA_19_IonicSparkCirclet.webp","Ionic Spark Crown":"DA_19_IonicSparkCrown.webp","Ionic Spark Prismatic Tour":"DA_19_IonicSparkPrismaticTour.webp","Ionic Spark Prismatic Tour+":"DA_19_IonicSparkPrismaticTourPlus.webp","Iron Assets":"DA_IronAssets.webp","It's Me, Baby":"DA_ItsMeBaby.webp","Item Grab Bag":"DA_ItemGrabBag.webp","Jazz Circlet":"DA_19_JazzCirclet.webp","Jazz Crown":"DA_19_JazzCrown.webp","Jeweled Lotus":"DA_JeweledLotus_I.webp","Jeweled Lotus II":"DA_JeweledLotus_II.webp","K/DA Circlet":"DA_19_KDACirclet.webp","K/DA Crown":"DA_19_KDACrown.webp","K/DA Prismatic Tour":"DA_19_KDAPrismaticTour.webp","K/DA Prismatic Tour+":"DA_19_KDAPrismaticTourPlus.webp","Keeping Tempo":"DA_KeepingTempo.webp","Kick Start":"DA_KickStart.webp","Kingslayer":"DA_Kingslayer.webp","Knowledge Download":"DA_KnowledgeDownloadI.webp","Knowledge Download II":"DA_KnowledgeDownloadII.webp","Late Game Scaling":"DA_LateGameScaling.webp","Late Game Specialist":"DA_LateGameSpecialist.webp","Latent Forge":"DA_LatentForge.webp","Legion Of Threes":"DA_LegionOfThrees.webp","Level Up!":"DA_LevelUp.webp","Lifeguard on Duty":"DA_Renekton19_HeroAugment.webp","Light up the Sky":"DA_IonicSpark19_LightUpTheSky.webp","Living Forge":"DA_LivingForge.webp","Lucky Gloves":"DA_LuckyGloves.webp","Lucky Gloves+":"DA_LuckyGlovesPlus.webp","Luxury Subscription":"DA_LuxurySubscription.webp","Mad Science":"DA_MadScience.webp","Magic Roll":"DA_MagicRoll.webp","Makeshift Armor":"DA_MakeshiftArmorI.webp","Makeshift Armor II":"DA_MakeshiftArmorII.webp","Management Track":"DA_Augment19_Manager_ManagementTrack.webp","Management Track+":"DA_Augment19_Manager_ManagementTrackPlus.webp","Manager Circlet":"DA_19_MosherCirclet.webp","Marksman Apprentice":"DA_MarksmanApprentice.webp","Max Build":"DA_MaxBuild.webp","Min-Max":"DA_Min_Max.webp","Missed Connections":"DA_MissedConnections.webp","Money Hungry":"DA_MoneyHungry_NotBroken.webp","Money Hungry+":"DA_MoneyHungryPlus.webp","Money Monsoon":"DA_NoScoutNoPivot.webp","Nesting Anvils":"DA_NestingAnvils.webp","Nesting Anvils+":"DA_NestingAnvilsPlus.webp","One Buff Two Buff":"DA_OneBuffTwoBuff.webp","One Twos Three":"DA_OneTwosThree.webp","One, Two, Five!":"DA_OneTwoFive.webp","Our Hearts Aligned":"DA_IonicSpark19_OurHeartsAligned.webp","Pain into Passion":"DA_TrueDamage19_PainIntoPassion.webp","Pandora's Bench":"DA_PandorasBench.webp","Pandora's Box":"DA_PandorasBox.webp","Pandora's Items":"DA_PandorasItemsI.webp","Pandora's Items II":"DA_PandorasItemsIIMinus.webp","Pandora's Items II+":"DA_PandorasItemsIIPlus.webp","Pandora's Items II++":"DA_PandorasItemsIIPlusPlus.webp","Pandora's Items III":"DA_PandorasItemsIII.webp","Partial Ascension":"DA_PartialAscension.webp","Patience Is A Virtue":"DA_PatienceIsAVirtue.webp","Patient Study":"DA_PatientStudy.webp","Pentakill Circlet":"DA_19_PentakillCirclet.webp","Pentakill Crown":"DA_19_PentakillCrown.webp","Pentakill Prismatic Tour":"DA_19_PentakillPrismaticTour.webp","Pentakill Prismatic Tour+":"DA_19_PentakillPrismaticTourPlus.webp","Pilfer":"DA_Pilfer.webp","Piñata":"DA_Pinata.webp","Plot Armor":"DA_PlotArmor.webp","Portable Forge":"DA_PortableForge.webp","Prismatic Destiny":"DA_PrismaticDestiny.webp","Prismatic Destiny+":"DA_PrismaticDestinyPlus.webp","Prismatic Ticket":"DA_PrismaticTicket.webp","Promised Protection":"DA_PromisedProtection.webp","Punch Line":"DA_Sett19_HeroAugment.webp","Pyramid Scheme":"DA_19_PyramidScheme.webp","Quick Streaks":"DA_QuickStreaks.webp","Radiant Rascal":"DA_RadiantRascal.webp","Radiant Relics":"DA_RadiantRelic.webp","Randuin's Omen":"DA_RanduinsOmenAugment.webp","Rare Collection":"DA_19_RareCollection.webp","Recombobulator":"DA_Recombobulator.webp","Renegade Circlet":"DA_19_RenegadeCirclet.webp","Renegade Crown":"DA_19_RenegadeCrown.webp","Replication":"DA_Replication.webp","Reunion Show":"DA_ReunionShowI.webp","Reunion Show II":"DA_ReunionShowII.webp","Rock All Nite":"DA_DemonVision19_RockAllNite.webp","Rock Circlet":"DA_19_DemonVisionCirclet.webp","Rock Crown":"DA_19_DemonVisionCrown.webp","Rolling For Days":"DA_RollingForDays.webp","Royalties":"DA_Royalties.webp","Running Wild":"DA_KDA19_RunningWild.webp","Sacrificial Dummy":"DA_Omelas.webp","Salvage Bin":"DA_SalvageBin.webp","Salvage Bin+":"DA_SalvageBinPlus.webp","Seraphim's Staff":"DA_SeraphimsStaff.webp","Shimmerscale Essence":"DA_ShimmerscaleEssence.webp","Shopping Spree":"DA_ShoppingSpree.webp","Silver Destiny":"DA_SilverDestiny.webp","Silver Destiny+":"DA_SilverDestinyPlus.webp","Silver Destiny++":"DA_SilverDestinyPlusPlus.webp","Silver Spoon":"DA_SilverSpoon.webp","Slammin'":"DA_Slammin.webp","Slammin'+":"DA_SlamminPlus.webp","Slayer Crown":"DA_19_MosherCrown.webp","Slice of Life":"DA_SliceOfLife.webp","Slightly Magic Roll":"DA_SlightlyMagicRoll.webp","Small Grab Bag":"DA_SmallGrabBag.webp","Small Squad":"DA_Augment19_Heartsteel_SmallSquad.webp","Solo Leveling":"DA_SoloLeveling.webp","Solo Plate":"DA_SoloPlate.webp","Soul Awakening":"DA_SoulAwakening.webp","Speedy Double Kill":"DA_SpeedyDoubleKill.webp","Spirit Of Redemption":"DA_SpiritOfRedemption.webp","Spreading Roots":"DA_SpreadingRoots.webp","Spreading Roots+":"DA_SpreadingRootsPlus.webp","Staffsmith":"DA_StaffSmith1.webp","Staffsmith II":"DA_Staffsmith.webp","Stakeholder Management":"DA_Augment19_Manager_StakeholderMeeting.webp","Stakeholder Management+":"DA_Augment19_Manager_StakeholderMeetingLate.webp","Star Power":"DA_KDA19_StarPower.webp","Star of the Show":"DA_StarOfTheShow.webp","Stats On Stats":"DA_StatsOnStats.webp","Stats On Stats II":"DA_StatsOnStatsII.webp","Strange Duet":"DA_StrangeDuet.webp","Strange Duet II":"DA_StrangeDuetII.webp","Strange Duet III":"DA_StrangeDuetIII.webp","Submit to the Pit":"DA_SubmitToThePit.webp","Sweet Treats":"DA_SweetTreats.webp","Swiftstriker Circlet":"DA_19_SwiftstrikerCirclet.webp","Swiftstriker Crown":"DA_19_SwiftstrikerCrown.webp","Sword Overflow":"DA_SwordOverflow.webp","Swordsmith":"DA_SwordSmith1.webp","Swordsmith II":"DA_Swordsmith.webp","TONS of Stats!":"DA_TonsOfStatsII.webp","Tactician's Kitchen":"DA_TacticiansKitchen.webp","Tank Apprentice":"DA_TankApprentice.webp","Team Building":"DA_TeamBuilding.webp","The Drop":"DA_TheDrop.webp","The Drop II":"DA_TheDropGold.webp","The Golden Dragon":"DA_TheGoldenDragon.webp","The Golden Egg":"DA_GoldenEgg.webp","The Immortal Journey":"DA_Heavenscale19_TheImmortalJourney.webp","The Tower":"DA_TheTower.webp","The Trait Tree":"DA_TheTraitTree.webp","The Trait Tree+":"DA_TheTraitTreePlus.webp","Three Steps Ahead":"DA_ThreeStepsAhead.webp","Tibbers! I Can't See the Stage":"DA_Annie19_HeroAugment.webp","Time Skip":"DA_TimeSkip.webp","Tons of Stats!":"DA_TonsOfStatsI.webp","Trade Sector":"DA_TradeSector.webp","Trade Sector+":"DA_TradeSectorPlus.webp","Trait Ladder":"DA_TraitLadder.webp","True Damage Circlet":"DA_19_TrueDamageCirclet.webp","True Damage Crown":"DA_19_TrueDamageCrown.webp","True Damage Prismatic Tour":"DA_19_TrueDamagePrismaticTour.webp","Twin Guardians":"DA_TwinGuardians.webp","U.R.F":"DA_URF.webp","Unearthed Treasure":"DA_Oceansong19_EconAugment.webp","Upward Mobility":"DA_UpwardMobility.webp","Urf's Grab Bag":"DA_UrfsGrabBag.webp","Verticality":"DA_VerticalityI.webp","Verticality II":"DA_VerticalityII.webp","Verticality III":"DA_VerticalityIII.webp","Wand Overflow":"DA_WandOverflow.webp","Warpath":"DA_Warpath.webp","We Stick Together":"DA_WeStickTogether.webp","Weight The Worth":"DA_18_WeightTheWorth.webp","World Tour":"DA_WorldTour.webp","Worth the Wait":"DA_WorththeWait.webp","Worth the Wait II":"DA_WorththeWaitII.webp","Woven Magic":"DA_WovenMagic.webp","Young and Wild and Free":"DA_YoungAndWildAndFree.webp","Zeke's Herald":"DA_ZekesHeraldAugment.webp","Zz'Rot Portal":"DA_ZZRotAugment.webp","reroll.exe":"DA_Glitterbomb19_RerollExe.webp"},"augCd":{"Crafted Crafting":"/assets/maps/tft/icons/augments/hexcore/craftedcrafting_i.png","Forged In Strength":"/assets/maps/tft/icons/augments/hexcore/forgedinstrength_iii.png","NO SCOUT NO PIVOT":"/assets/maps/tft/icons/augments/hexcore/noscoutnopivot_ii.png"},"itemIcon":{"暴風大劍":"/assets/maps/tft/icons/items/hexcore/tft_item_bfsword.png","反曲弓":"/assets/maps/particles/tft/item_icons/standard/recurve_bow.png","大棒":"/assets/maps/particles/tft/item_icons/standard/needlessly_large_rod.png","女神之淚":"/assets/maps/tft/icons/items/hexcore/tft_item_tearofthegoddess.png","鎖子甲":"/assets/maps/tft/icons/items/hexcore/tft_item_chainvest.png","負極斗篷":"/assets/maps/tft/icons/items/hexcore/tft_item_negatroncloak.png","巨人腰帶":"/assets/maps/tft/icons/items/hexcore/tft_item_giantsbelt.png","拳套":"/assets/maps/tft/icons/items/hexcore/tft_item_sparringgloves.png","無盡之刃":"/assets/maps/tft/icons/items/hexcore/tft_item_infinityedge.png","最後耳語":"/assets/maps/tft/icons/items/hexcore/tft_item_lastwhisper.png","死神之刃":"/assets/maps/tft/icons/items/hexcore/tft_item_deathblade.png","鬼索的狂暴之刃":"/assets/maps/particles/tft/item_icons/standard/guinsoos_rageblade.png","寶石手套":"/assets/maps/tft/icons/items/hexcore/tft_item_jeweledgauntlet.png","精進之矛":"/assets/maps/tft/icons/items/hexcore/tft_item_spearofshojin.png","石像鬼盤甲":"/assets/maps/tft/icons/items/hexcore/tft_item_gargoylestoneplate.png","振奮盔甲":"/assets/maps/tft/icons/items/hexcore/tft_item_spiritvisagerr.png","莫雷洛秘典":"/assets/maps/tft/icons/items/hexcore/tft_item_morellonomicon.png","虛空之杖":"/assets/maps/tft/icons/items/hexcore/tft_item_voidstaff.png","竊賊手套":"/assets/maps/tft/icons/items/hexcore/tft_item_thiefsgloves.png","狂徒鎧甲":"/assets/maps/tft/icons/items/hexcore/tft_item_warmogsarmor.png","冕衛":"/assets/maps/tft/icons/items/hexcore/tft_item_crownguard.png","史特拉克手套":"/assets/maps/tft/icons/items/hexcore/tft_item_steraksgage.png","打手連枷":"/assets/maps/tft/icons/items/hexcore/tft_item_powergauntlet.png","夜色緣界":"/assets/maps/tft/icons/items/hexcore/tft_item_guardianangel.png","正義手套":"/assets/maps/tft/icons/items/hexcore/tft_item_unstableconcoction.png","泰坦的決意":"/assets/maps/tft/icons/items/hexcore/tft_item_titansresolve.png","嗜血者":"/assets/maps/tft/icons/items/hexcore/tft_item_bloodthirster.png","Kraken's Fury":"/assets/maps/tft/icons/items/hexcore/tft_item_krakenslayer.png"},"emblemIcon":{"Arcanist Emblem":"arcanist19-emblem.webp","Beach Pop Emblem":"oceansong19-emblem.webp","Bodyguard Emblem":"bodyguard-emblem.webp","Choreographer Emblem":"choreographer19-emblem.webp","Classical Emblem":"virtuosos19-emblem.webp","Heartsteel Emblem":"heartsteel19-emblem.webp","Hitmaker Emblem":"hitmaker19-emblem.webp","Hyperpop Emblem":"hyperpop19-emblem.webp","Illbeats Emblem":"illbeats19-emblem.webp","Ionic Spark Emblem":"ionicspark19-emblem.webp","Jazz Emblem":"jazz19-emblem.webp","Juggernaut Emblem":"juggernaut19-emblem.webp","K/DA Emblem":"kda19-emblem.webp","Manager Emblem":"manager19-emblem.webp","Pentakill Emblem":"pentakill-emblem.webp","Prodigy Emblem":"prodigy19-emblem.webp","Renegade Emblem":"renegade-emblem.webp","Rock Emblem":"demonvision19-emblem.webp","Slayer Emblem":"slayer19-emblem.webp","Swiftstriker Emblem":"swiftstriker19-emblem.webp","True Damage Emblem":"truedamage19-emblem.webp"}};
+const PIVOT="https://www.pivottft.com", CDR="https://raw.communitydragon.org/latest/plugins/rcp-be-lol-game-data/global/default";
+/* 2026-12-11 快照：OP.GG × MetaTFT（19.1c）＋示範玩家個人紀錄 */
+const PLAYER={riotId:"無尾熊",tag:"7143",rankZh:"金牌 I",lp:42,games:105,avg:4.22,top4:56.2};
+const PERSONAL={
+"juggernaut":{nameZh:"重裝戰士",games:49,top4Rate:67.3,avgPlacement:null},
+"kda":{nameZh:"K/DA",games:35,top4Rate:62.9,avgPlacement:null},
+"heartsteel":{nameZh:"心鋼之聲",games:35,top4Rate:48.6,avgPlacement:null},
+"kda-renegade-qiyana":{nameZh:"K/DA + 叛徒 姬亞娜",games:4,top4Rate:100,avgPlacement:2.5},
+"bodyguard-jax":{nameZh:"保鑣 賈克斯",games:3,top4Rate:66.7,avgPlacement:4.33},
+"kda-ahri":{nameZh:"K/DA 阿璃",games:5,top4Rate:60,avgPlacement:4.4},
+"classical-jhin":{nameZh:"古典樂 燼",games:2,top4Rate:50,avgPlacement:6.0},
+"slayer":{nameZh:"殺戮者",games:3,top4Rate:33.3,avgPlacement:5.33}
+};
+const TOP_UNITS=[{nameZh:"卡桑帝",games:12,top4Rate:58},{nameZh:"雷歐娜",games:12,top4Rate:50},{nameZh:"阿璃",games:10,top4Rate:60}];
+const COMPS=[
+{id:"pentakill-mordekaiser",nameZh:"殺五社 魔鬥凱薩",nameEn:"Pentakill Mordekaiser",planZh:"快速升 9",difficultyZh:"普通",emblem:true,carry:"魔鬥凱薩",core:["魔鬥凱薩","約瑞科","梅爾","凱爾","維爾戈","卡爾瑟斯","歐拉夫","銳兒","吶兒"],opTier:"OP",opAvg:3.6,opTop4:67.36,opWin:20.25,opPick:0.02,mtTier:null,mtAvg:null,mtTop4:null,mtWin:null,mtPick:null,personalKey:null,note:"需要徽章才能成型，數字漂亮但不能硬湊；MetaTFT 前十未收錄。"},
+{id:"juggernaut-ashe",nameZh:"重裝戰士 艾希",nameEn:"Juggernaut Ashe",planZh:"6 等重抽",difficultyZh:"簡單",emblem:false,carry:"艾希",core:["艾希","安妮","露璐","塔里克","札克","星朵拉","希格斯","約瑞科"],opTier:"S",opAvg:4.14,opTop4:58.72,opWin:9.52,opPick:0.17,mtTier:"S",mtAvg:4.17,mtTop4:58.3,mtWin:9.0,mtPick:0.18,personalKey:"juggernaut",note:"雙來源一致 S 級；重裝戰士正是示範玩家全棋組最強羈絆。"},
+{id:"classical-jhin",nameZh:"古典樂 燼",nameEn:"Classical Jhin",planZh:"快速升 8",difficultyZh:"普通",emblem:false,carry:"燼",core:["燼","瑟雷西","弗拉迪米爾","梅爾","加里歐","卡桑帝","納瑟斯","路西恩","斯米奇"],opTier:"A",opAvg:4.25,opTop4:54.51,opWin:14.87,opPick:0.84,mtTier:"S",mtAvg:4.2,mtTop4:55.3,mtWin:15.2,mtPick:0.87,personalKey:"classical-jhin",note:"環境最熱門（選取率最高），但示範玩家近 30 場玩它平均只有 6.0 名。"},
+{id:"swiftstriker-kayle",nameZh:"迅捷先鋒 凱爾",nameEn:"Swiftstriker Kayle",planZh:"快速升 8",difficultyZh:"普通",emblem:false,carry:"凱爾",core:["凱爾","約瑞科","梅爾","洛克","巴德","加里歐","斯溫","歐拉夫","斯米奇"],opTier:"A",opAvg:4.26,opTop4:55.7,opWin:9.42,opPick:0.46,mtTier:"S",mtAvg:4.23,mtTop4:56.2,mtWin:9.7,mtPick:0.42,personalKey:null,note:"雙來源都給高評價，示範玩家還沒什麼紀錄，適合當第二套練。"},
+{id:"hyperpop-ziggs",nameZh:"超流行 希格斯",nameEn:"Hyperpop Ziggs",planZh:"5 等重抽",difficultyZh:"簡單",emblem:false,carry:"希格斯",core:["希格斯","柯布柯","瑟菈紛","提摩","露璐","崔絲塔娜","蓋倫","斯溫"],opTier:"A",opAvg:4.3,opTop4:52.66,opWin:18.67,opPick:0.37,mtTier:"A",mtAvg:4.29,mtTop4:53.0,mtWin:18.5,mtPick:0.38,personalKey:null,note:"吃雞率全環境最高之一，補示範玩家近 30 場零吃雞的短板。"},
+{id:"slayer-viego",nameZh:"殺戮者 維爾戈",nameEn:"Slayer Viego",planZh:"7 等重抽",difficultyZh:"普通",emblem:false,carry:"維爾戈",core:["維爾戈","布蕾爾","阿姆姆","犽宿","犽凝","卡蜜兒","慨影"],opTier:"A",opAvg:4.36,opTop4:51.9,opWin:11.67,opPick:0.14,mtTier:"A",mtAvg:4.34,mtTop4:52.6,mtWin:11.7,mtPick:0.15,personalKey:"slayer",note:"示範玩家最新一場就是 6 殺戮者第 7 名，這套他還沒打順。"},
+{id:"renegade-qiyana",nameZh:"叛徒 姬亞娜",nameEn:"Renegade Qiyana",planZh:"6 等重抽",difficultyZh:"簡單",emblem:false,carry:"姬亞娜",core:["姬亞娜","伊芙琳","古拉格斯","艾克","葛雷夫","卡桑帝","凱能"],opTier:"A",opAvg:4.37,opTop4:52.74,opWin:11.97,opPick:0.3,mtTier:"A",mtAvg:4.38,mtTop4:52.6,mtWin:12.0,mtPick:0.28,personalKey:"kda-renegade-qiyana",note:"通用榜只是 A 級，但示範玩家用 K/DA + 叛徒姬亞娜近 4 場全前四、平均 2.5 名。"},
+{id:"juggernaut-vayne",nameZh:"重裝戰士 汎",nameEn:"Juggernaut Vayne",planZh:"快速升 8",difficultyZh:"普通",emblem:false,carry:"汎",core:["汎","葛雷夫","札克","派克","逆命","約瑞科","吶兒","歐拉夫","塔里克"],opTier:"A",opAvg:4.4,opTop4:53.32,opWin:9.07,opPick:0.72,mtTier:"A",mtAvg:4.32,mtTop4:55.1,mtWin:9.8,mtPick:0.54,personalKey:"juggernaut",note:"重裝戰士底子示範玩家最熟，汎是速 8 的後期版。"},
+{id:"bodyguard-jax",nameZh:"保鑣 賈克斯",nameEn:"Bodyguard Jax",planZh:"6 等重抽",difficultyZh:"簡單",emblem:false,carry:"賈克斯",core:["賈克斯","瑟菈紛","納瑟斯","凱能","莉莉亞","雷歐娜","卡桑帝","菲艾"],opTier:"B",opAvg:4.41,opTop4:50.73,opWin:17.22,opPick:0.37,mtTier:"A",mtAvg:4.35,mtTop4:51.9,mtWin:16.7,mtPick:0.35,personalKey:"bodyguard-jax",note:"前四率普通但吃雞率高；示範玩家玩它近 3 場前四率 66.7%。"},
+{id:"choreographer-ahri",nameZh:"編舞者 阿璃",nameEn:"Choreographer Ahri",planZh:"快速升 8",difficultyZh:"普通",emblem:false,carry:"阿璃",core:["阿璃","蓋倫","亞盧妮","雷歐娜","犽凝","卡桑帝","馬爾札哈","維爾戈"],opTier:"B",opAvg:4.46,opTop4:50.86,opWin:11.82,opPick:0.68,mtTier:"A",mtAvg:4.33,mtTop4:53.6,mtWin:12.5,mtPick:0.61,personalKey:"kda-ahri",note:"阿璃是示範玩家最常用主 C 之一，但 K/DA 版本比編舞者版本穩得多。"},
+{id:"beachpop-graves",nameZh:"海灘流行樂 葛雷夫",nameEn:"Beach Pop Graves",planZh:"快速升 8",difficultyZh:"困難",emblem:true,carry:"葛雷夫",core:["葛雷夫","札克","塔莉雅","努努和威朗普","派克","雷尼克頓","塔里克","伊澤瑞爾","柔依"],opTier:"A",opAvg:4.4,opTop4:52.98,opWin:10.69,opPick:0.01,mtTier:null,mtAvg:null,mtTop4:null,mtWin:null,mtPick:null,personalKey:null,note:"需要徽章、難度高、樣本極少，不建議當主力。"},
+{id:"trickshot-vayne",nameZh:"神射手 汎",nameEn:"Trickshot Vayne",planZh:"快速升 8",difficultyZh:"簡單",emblem:false,carry:"汎",core:["汎","札克","約瑞科","逆命","派克","布郎姆","達瑞文","吶兒","歐拉夫"],opTier:null,opAvg:null,opTop4:null,opWin:null,opPick:null,mtTier:"A",mtAvg:4.38,mtTop4:53.8,mtWin:9.9,mtPick:0.12,personalKey:"juggernaut",note:"只有 MetaTFT 收錄；汎 + 重裝前排的組合示範玩家有底子。"}
+];
+const champByZh={}; DATA.champions.forEach(c=>champByZh[c.nameZh]=c);
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const avgOf=a=>{const p=a.filter(x=>x!=null);return p.length?p.reduce((x,y)=>x+y,0)/p.length:null};
+function scoreComp(c){
+const avg=avgOf([c.opAvg,c.mtAvg]),top4=avgOf([c.opTop4,c.mtTop4]),win=avgOf([c.opWin,c.mtWin]),pick=avgOf([c.opPick,c.mtPick]);
+const metaScore=clamp((5-(avg??4.5))*55+((top4??50)-50)*0.9+(win??10)*0.35,0,100);
+const per=c.personalKey?PERSONAL[c.personalKey]:null;
+let personalScore=50;
+if(per){const raw=50+(per.top4Rate-55)*0.7+(per.avgPlacement!=null?(4.5-per.avgPlacement)*6:0);
+personalScore=clamp(50+(raw-50)*(per.games/(per.games+4)),5,98);}
+const adj=[];
+if(c.difficultyZh==="簡單")adj.push({label:"操作簡單",points:3});
+if(c.difficultyZh==="困難")adj.push({label:"操作困難",points:-4});
+if(c.emblem)adj.push({label:"需要徽章，不能硬湊",points:-32});
+if(pick!=null&&pick>=0.6)adj.push({label:"太熱門，容易被搶牌",points:-4});
+if(pick!=null&&pick<=0.2&&!c.emblem)adj.push({label:"冷門，不易被搶",points:1});
+const fam=TOP_UNITS.filter(u=>c.core.includes(u.nameZh));
+if(fam.length){const b=clamp(fam.reduce((s,u)=>s+(u.top4Rate-50)*0.08*Math.min(1,u.games/10),0),-2,4);
+if(Math.abs(b)>=0.5)adj.push({label:"常用英雄契合（"+fam.map(u=>u.nameZh).join("、")+"）",points:Math.round(b*10)/10});}
+const score=Math.round(clamp((metaScore*0.55+personalScore*0.35+adj.reduce((a,x)=>a+x.points,0))*1.6,1,99));
+const tier=[c.opTier,c.mtTier].filter(Boolean).sort((a,b)=>"OP S A B C D".split(" ").indexOf(a)-"OP S A B C D".split(" ").indexOf(b))[0]||"B";
+return {c,avg,top4,win,pick,metaScore:Math.round(metaScore),personalScore:Math.round(personalScore),per,adj,score,tier,
+confidence:!per?"無紀錄":per.games>=15?"高":per.games>=5?"中":"低"};
+}
+const SCORED=COMPS.map(scoreComp);
+const byFit=[...SCORED].sort((a,b)=>b.score-a.score);
+const byMeta=[...SCORED].sort((a,b)=>b.metaScore-a.metaScore||(a.avg??9)-(b.avg??9));
+const metaRank={},fitRank={}; byMeta.forEach((s,i)=>metaRank[s.c.id]=i+1); byFit.forEach((s,i)=>fitRank[s.c.id]=i+1);
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+function champImgUrl(ch){const f=DATA.champIcon[ch.nameEn];return f?PIVOT+"/img/set19/champions/"+f:null}
+function unitTile(nameZh,carry){
+const ch=champByZh[nameZh]; const cost=ch?ch.cost:1; const url=ch?champImgUrl(ch):null;
+const inner=url?'<img src="'+url+'" alt="" loading="lazy" onerror="this.remove()">':esc(nameZh.slice(0,2));
+return '<div class="unit'+(carry?" carry":"")+'" title="'+esc(nameZh)+(ch?" · "+cost+" 費":"")+'"><div class="tile cost-'+cost+'">'+(carry?'<span class="star">★</span>':"")+inner+'</div><small>'+esc(nameZh)+'</small></div>';
+}
+function itemChip(name){
+const p=DATA.itemIcon[name]; const em=DATA.emblemIcon[name];
+const url=p?CDR+p:(em?PIVOT+"/img/set19/items/"+em:null);
+return '<span class="item"><span class="ic">'+(url?'<img src="'+url+'" alt="" loading="lazy" onerror="this.remove()">':esc(name.slice(0,1)))+'</span>'+esc(name)+'</span>';
+}
+function augChip(name,cls){
+const f=DATA.augIcon[name]; const cd=DATA.augCd[name];
+const url=f?PIVOT+"/img/set19/augment-icons/"+f:(cd?CDR+cd:null);
+return '<span class="'+(cls||"aug")+'"><span class="ic">'+(url?'<img src="'+url+'" alt="" loading="lazy" onerror="this.remove()">':"◆")+'</span>'+esc(name)+'</span>';
+}
+function traitIconUrl(zh){
+const en=DATA.traitZhEn[zh]||zh; const f=DATA.traitIcon[en]; const em=DATA.traitEmblem[en];
+if(f)return PIVOT+"/img/set19/traits/"+f; if(em)return PIVOT+"/img/set19/items/"+em; return null;
+}
+let toastT;function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove("show"),2600)}
+async function copyText(txt,okMsg){
+try{await navigator.clipboard.writeText(txt);toast(okMsg||"已複製");}
+catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();
+try{document.execCommand("copy");toast(okMsg||"已複製");}catch(_){toast("複製失敗，請手動選取文字");}
+ta.remove();}
+}
+/* ---------- 導覽 ---------- */
+const PAGES=[["home","總覽","⌂"],["comps","陣容","♟"],["fit","個人適配","◎"],["guide","圖鑑","▦"],["builder","Team Builder","⚒"],["pro","Pro","★"],["faq","FAQ","?"]];
+const mainNav=document.getElementById("mainNav"),bottomNav=document.getElementById("bottomNav");
+PAGES.forEach(([id,label,ic])=>{
+const b=document.createElement("button");b.textContent=label;b.dataset.page=id;b.onclick=()=>go(id);mainNav.appendChild(b);
+if(id!=="faq"){const m=document.createElement("button");m.innerHTML='<span class="ic">'+ic+'</span>'+label.replace("Team Builder","編輯器");m.dataset.page=id;m.onclick=()=>go(id);bottomNav.appendChild(m);}
+});
+function go(id){
+document.querySelectorAll(".page").forEach(p=>p.classList.toggle("on",p.id==="page-"+id));
+document.querySelectorAll("[data-page]").forEach(b=>b.classList.toggle("on",b.dataset.page===id));
+if(location.hash!=="#"+id)history.replaceState(null,"","#"+id);
+window.scrollTo({top:0});
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+/* ---------- 總覽 ---------- */
+document.getElementById("homeTop3").innerHTML=byFit.slice(0,3).map((s,i)=>
+'<div class="fit-row"><div class="fit-rank">'+(i+1)+'</div><div><div class="nm">'+esc(s.c.nameZh)+'</div><div class="meta">'+esc(s.c.planZh)+' · 通用榜第 '+metaRank[s.c.id]+' 名'+(s.per?" · "+esc(s.per.nameZh)+" "+s.per.games+" 場前四率 "+s.per.top4Rate+"%":"")+'</div><div class="bar" style="width:170px"><i style="width:'+s.score+'%"></i></div></div><div class="score"><b>'+s.score+'</b><span>適配分</span></div></div>').join("");
+const jhin=SCORED.find(s=>s.c.id==="classical-jhin"),ashe=SCORED.find(s=>s.c.id==="juggernaut-ashe"),ziggs=SCORED.find(s=>s.c.id==="hyperpop-ziggs");
+document.getElementById("metaHighlights").innerHTML=[
+["雙來源一致 S 級","重裝戰士 艾希","平均名次 "+ashe.avg.toFixed(2)+"、前四率 "+ashe.top4.toFixed(1)+"%、選取率僅 "+ashe.pick.toFixed(2)+"——強又冷門，6 等重抽最好上手的本命陣。"],
+["最熱門、也最搶","古典樂 燼","選取率 "+jhin.pick.toFixed(2)+" 全環境最高，平均每場都有同行。強是強，但要先想好被搶牌的備案。"],
+["吃雞上限最高","超流行 希格斯","吃雞率 "+ziggs.win.toFixed(1)+"%、5 等重抽操作簡單。想衝名次、不想只保前四的選這套。"]
+].map(([k,t,d])=>'<div class="card"><div class="eyebrow">'+k+'</div><h3 style="margin-top:6px">'+t+'</h3><p style="color:var(--dim);margin:0">'+d+'</p></div>').join("");
+/* ---------- 陣容 ---------- */
+let tierF="ALL",sortK="avg",query="";
+document.getElementById("tierFilter").addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;tierF=b.dataset.tier;
+document.querySelectorAll("#tierFilter button").forEach(x=>x.classList.toggle("on",x===b));renderComps();});
+document.getElementById("compSort").onchange=e=>{sortK=e.target.value;renderComps()};
+document.getElementById("compSearch").oninput=e=>{query=e.target.value.trim();renderComps()};
+function fitTag(s){
+if(s.metaScore>=62&&s.personalScore<=42)return '<span class="tag warn">通用強但他玩不好</span>';
+if(s.metaScore<=58&&s.personalScore>=68)return '<span class="tag gem">冷門但他超會玩</span>';
+return "";
+}
+function renderComps(){
+let list=SCORED.filter(s=>(tierF==="ALL"||s.tier===tierF||(tierF==="S"&&s.tier==="OP"))&&
+(!query||s.c.nameZh.includes(query)||s.c.nameEn.toLowerCase().includes(query.toLowerCase())||s.c.core.some(u=>u.includes(query))));
+const dir={avg:1,top4:-1,win:-1,pick:-1,fit:-1}[sortK];
+list.sort((a,b)=>{const va=sortK==="fit"?a.score:a[sortK],vb=sortK==="fit"?b.score:b[sortK];
+return ((va??-999)-(vb??-999))*dir;});
+document.getElementById("compList").innerHTML=list.length?list.map(s=>
+'<button class="comp" data-comp="'+s.c.id+'"><span class="tier-badge tier-'+s.tier+'">'+s.tier+'</span>'+
+'<span><span class="nm">'+esc(s.c.nameZh)+'</span> <span class="en">'+esc(s.c.nameEn)+'</span> '+fitTag(s)+(s.c.emblem?' <span class="tag emblem">需徽章</span>':"")+
+'<br><span style="color:var(--dim);font-size:13px">'+esc(s.c.planZh)+' · 難度'+esc(s.c.difficultyZh)+' · 主 C '+esc(s.c.carry)+'</span>'+
+'<span class="units">'+s.c.core.map(u=>unitTile(u,u===s.c.carry)).join("")+'</span></span>'+
+'<span class="comp-stats">'+
+'<span><b>'+(s.avg!=null?s.avg.toFixed(2):"—")+'</b><span>平均名次</span></span>'+
+'<span><b>'+(s.top4!=null?s.top4.toFixed(1)+"%":"—")+'</b><span>前四率</span></span>'+
+'<span><b>'+(s.win!=null?s.win.toFixed(1)+"%":"—")+'</b><span>吃雞率</span></span>'+
+'<span><b>'+(s.pick!=null?s.pick.toFixed(2):"—")+'</b><span>選取率</span></span></span>'+
+'<span class="fit-pill">示範適配分 '+s.score+'（第 '+fitRank[s.c.id]+' 名）›</span></button>').join("")
+:'<div class="card" style="color:var(--dim)">沒有符合的陣容，換個關鍵字試試。</div>';
+document.querySelectorAll("[data-comp]").forEach(b=>b.onclick=()=>showDetail(b.dataset.comp,true));
+}
+function leveling(plan){
+if(plan.includes("5"))return["2-1 升 4、2-5 升 5","5 等慢刷追三星一／二費，存 50 金吃利息","核心三星後升 7–8 補羈絆與副 C"];
+if(plan.includes("6"))return["2-1 升 4、2-5 升 5、3-2 升 6","6 等慢刷追三星二／三費主 C","三星後升 8 補四費前排與羈絆"];
+if(plan.includes("7"))return["2-1 升 4、3-2 升 6、4-1 升 7","7 等刷三星三費主 C","成型後升 8–9 補五費上限"];
+if(plan.includes("9"))return["前期保血存錢，4-2 升 8","8 等小刷穩陣，5-1 前後升 9","9 等找五費主 C 與關鍵二星"];
+return["2-1 升 4、2-5 升 5、3-2 升 6、3-5 升 7","4-2 升 8 大刷四費主 C 與前排","血量與經濟允許再升 9 補五費"];
+}
+function boardHTML(s){
+const frontTraits=["保鑣","重裝戰士","主唱"];
+const units=s.c.core.map(u=>({u,ch:champByZh[u]}));
+const front=units.filter(x=>x.u!==s.c.carry&&x.ch&&x.ch.traitsZh.some(t=>frontTraits.includes(t)));
+const rest=units.filter(x=>x.u!==s.c.carry&&!front.includes(x));
+const cells=new Array(28).fill(null);
+const frontSlots=[1,2,3,4,5,0,6],midSlots=[9,10,11,12,8,13],backSlots=[22,23,24,25,21,26,20,27];
+front.slice(0,7).forEach((x,i)=>cells[frontSlots[i]]=x.u);
+rest.forEach((x,i)=>{const slot=i<midSlots.length?midSlots[i]:backSlots[i-midSlots.length+1];if(slot!=null)cells[slot]=x.u;});
+cells[27]=s.c.carry;
+return '<div class="board" aria-label="站位棋盤">'+cells.map(u=>u
+?'<div class="cell filled">'+unitTile(u,u===s.c.carry)+'</div>'
+:'<div class="cell"></div>').join("")+'</div>';
+}
+function showDetail(id,scroll){
+const s=SCORED.find(x=>x.c.id===id);if(!s)return;
+const g=DATA.compGuides[id]||{carryItemsZh:[],augments:[],positioningZh:"",transitionZh:""};
+const src=(label,tier,avg,top4,win,pick)=>tier
+?'<li>'+label+'：'+tier+' 級 · 平均 '+(avg!=null?avg.toFixed(2):"—")+' · 前四 '+(top4!=null?top4.toFixed(1)+"%":"—")+' · 吃雞 '+(win!=null?win.toFixed(1)+"%":"—")+' · 選取 '+(pick!=null?pick.toFixed(2):"—")+'</li>'
+:'<li>'+label+'：未收錄</li>';
+document.getElementById("compDetail").innerHTML=
+'<div class="detail" id="detailCard"><div class="detail-head"><span class="tier-badge tier-'+s.tier+'" style="width:56px;height:56px;font-size:26px">'+s.tier+'</span>'+
+'<div style="flex:1;min-width:220px"><h3 style="font-size:22px;margin:0">'+esc(s.c.nameZh)+' <span style="color:var(--faint);font-size:13px;font-family:Chakra Petch">'+esc(s.c.nameEn)+'</span></h3>'+
+'<div style="color:var(--dim)">'+esc(s.c.planZh)+' · 難度'+esc(s.c.difficultyZh)+' · 主 C '+esc(s.c.carry)+(s.c.emblem?' · <span class="tag emblem">需要徽章</span>':"")+' '+fitTag(s)+'</div>'+
+'<p style="color:var(--dim);margin:8px 0 0">'+esc(s.c.note)+'</p></div>'+
+'<div class="score"><b>'+s.score+'</b><span>示範玩家適配分（第 '+fitRank[id]+' 名）</span>'+
+'<span>環境分 '+s.metaScore+' · 個人分 '+s.personalScore+' · 樣本信心 '+s.confidence+'</span></div></div>'+
+'<div class="kv"><div><h4>站位棋盤（前排在上、主 C 金框）</h4>'+boardHTML(s)+
+'<p>'+esc(g.positioningZh)+'</p></div>'+
+'<div><h4>主 C 裝備</h4><div class="item-row">'+g.carryItemsZh.map(itemChip).join("")+'</div>'+
+'<h4 style="margin-top:16px">推薦海克斯</h4><div>'+g.augments.map(a=>augChip(a)).join("")+'</div>'+
+'<h4 style="margin-top:16px">升等節奏</h4><ul>'+leveling(s.c.planZh).map(x=>'<li>'+x+'</li>').join("")+'</ul></div>'+
+'<div><h4>前中期過渡</h4><p>'+esc(g.transitionZh)+'</p></div>'+
+'<div><h4>雙來源數據（2026-12-11）</h4><ul>'+src("OP.GG",s.c.opTier,s.c.opAvg,s.c.opTop4,s.c.opWin,s.c.opPick)+src("MetaTFT",s.c.mtTier,s.c.mtAvg,s.c.mtTop4,s.c.mtWin,s.c.mtPick)+
+(s.per?'<li>示範玩家：'+esc(s.per.nameZh)+' '+s.per.games+' 場，前四率 '+s.per.top4Rate+'%'+(s.per.avgPlacement!=null?"，平均 "+s.per.avgPlacement+" 名":"")+'</li>':"")+
+(s.adj.length?'<li>實用調整：'+s.adj.map(a=>a.label+" "+(a.points>0?"+":"")+a.points).join("；")+'</li>':"")+'</ul></div></div></div>';
+if(scroll)document.getElementById("detailCard").scrollIntoView({behavior:"smooth",block:"start"});
+}
+/* ---------- 個人適配 ---------- */
+let fitMode="fit";
+document.getElementById("fitToggle").addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;fitMode=b.dataset.mode;
+document.querySelectorAll("#fitToggle button").forEach(x=>x.classList.toggle("on",x===b));renderFit();});
+function renderFit(){
+const list=fitMode==="fit"?byFit:byMeta;
+document.getElementById("fitList").innerHTML=list.map((s,i)=>{
+const d=metaRank[s.c.id]-fitRank[s.c.id];
+const delta=fitMode==="fit"
+?(d>0?'<span class="rank-delta up">▲ 比通用榜高 '+d+' 名</span>':d<0?'<span class="rank-delta down">▼ 比通用榜低 '+(-d)+' 名</span>':'<span class="rank-delta same">＝ 與通用榜同名次</span>')
+:'<span class="rank-delta same">適配榜第 '+fitRank[s.c.id]+' 名</span>';
+return '<div class="fit-row"><div class="fit-rank">'+(i+1)+'</div>'+
+'<span class="tier-badge tier-'+s.tier+'" style="width:38px;height:38px;font-size:17px;border-radius:10px;flex:none">'+s.tier+'</span>'+
+'<div style="min-width:0"><div class="nm">'+esc(s.c.nameZh)+' '+fitTag(s)+'</div>'+
+'<div class="meta">'+esc(s.c.planZh)+' · 平均 '+(s.avg!=null?s.avg.toFixed(2):"—")+' · 前四 '+(s.top4!=null?s.top4.toFixed(1)+"%":"—")+
+(s.per?" · 他的"+esc(s.per.nameZh)+" "+s.per.games+" 場 "+s.per.top4Rate+"%":" · 他無紀錄")+'<br>'+delta+'</div></div>'+
+'<div class="score"><b>'+(fitMode==="fit"?s.score:s.metaScore)+'</b><span>'+(fitMode==="fit"?"適配分":"環境分")+'</span></div></div>';
+}).join("");
+}
+document.getElementById("waitlistForm").addEventListener("submit",e=>{
+e.preventDefault();
+const id=document.getElementById("wlId").value.trim(),sv=document.getElementById("wlServer").value,em=document.getElementById("wlEmail").value.trim();
+if(!id.includes("#")){toast("Riot ID 要包含 #標籤，例：名字#1234");return;}
+const txt="\nRiot ID："+id+"（"+sv+"）"+(em?"\nEmail："+em:"")+"\n想第一時間用個人適配即時分析！";
+document.getElementById("wlOut").innerHTML='<code class="share">'+esc(txt).replace(/\n/g,"<br>")+'</code>'+
+'<button class="btn" id="wlCopy" type="button">複製登記文字</button> <span style="color:var(--dim);font-size:13.5px">複製後傳給我們即可，上線優先通知。</span>';
+document.getElementById("wlCopy").onclick=()=>copyText(txt,"候補登記文字已複製");
+});
+/* ---------- 圖鑑 ---------- */
+let guideTab="champs",champCost=0,champQ="",augTier="S",augQ="";
+document.getElementById("guideTabs").addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;guideTab=b.dataset.g;
+document.querySelectorAll("#guideTabs button").forEach(x=>x.classList.toggle("on",x===b));renderGuide();});
+const COST_COLOR={1:"var(--cost1)",2:"var(--cost2)",3:"var(--cost3)",4:"var(--cost4)",5:"var(--cost5)",7:"var(--cost7)"};
+function renderGuide(){
+const el=document.getElementById("guideBody");
+if(guideTab==="champs"){
+el.innerHTML='<div class="toolbar"><div class="seg" id="champCostSeg">'+[0,1,2,3,4,5,7].map(c=>'<button data-cost="'+c+'" class="'+(champCost===c?"on":"")+'">'+(c===0?"全部費用":c+" 費")+'</button>').join("")+'</div>'+
+'<input type="search" id="champSearch" placeholder="搜尋英雄或羈絆…" value="'+esc(champQ)+'" style="flex:1;min-width:160px" aria-label="搜尋英雄"></div><div class="champ-grid" id="champGrid"></div>';
+const draw=()=>{
+const list=DATA.champions.filter(c=>(!champCost||c.cost===champCost)&&(!champQ||c.nameZh.includes(champQ)||c.nameEn.toLowerCase().includes(champQ.toLowerCase())||c.traitsZh.some(t=>t.includes(champQ))));
+document.getElementById("champGrid").innerHTML=list.length?list.map(c=>
+'<div class="champ">'+unitTile(c.nameZh,false)+'<div><b>'+esc(c.nameZh)+'</b><span class="cost-dot" style="background:'+COST_COLOR[c.cost]+'">'+c.cost+'</span>'+
+'<div class="en">'+esc(c.nameEn)+'</div><div class="tr">'+c.traitsZh.map(esc).join(" · ")+'</div></div></div>').join("")
+:'<p style="color:var(--dim)">找不到符合的英雄。</p>';};
+draw();
+document.getElementById("champCostSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;champCost=+b.dataset.cost;
+document.querySelectorAll("#champCostSeg button").forEach(x=>x.classList.toggle("on",x===b));draw();};
+document.getElementById("champSearch").oninput=e=>{champQ=e.target.value.trim();draw();};
+}
+else if(guideTab==="items"){
+el.innerHTML='<h3 style="margin-top:18px">散件（8）</h3><div class="item-row">'+DATA.components.map(itemChip).join("")+'</div>'+
+'<h3 style="margin-top:22px">成裝合成（MetaTFT 19.1c 白金以上）</h3><div style="overflow-x:auto"><table><thead><tr><th>裝備</th><th>合成</th><th>分級</th><th>平均名次</th><th>吃雞率</th><th style="text-align:left">適合</th></tr></thead><tbody>'+
+DATA.items.map(it=>'<tr><td>'+itemChip(it.nameZh)+'</td><td style="text-align:left"><span class="item-row">'+it.recipe.map(itemChip).join("")+'</span></td>'+
+'<td>'+(it.tier?'<span class="tier-badge tier-'+it.tier+'" style="width:30px;height:30px;font-size:15px;border-radius:8px;display:inline-grid">'+it.tier+'</span>':"—")+'</td>'+
+'<td>'+(it.avgPlace!=null?it.avgPlace.toFixed(2):"—")+'</td><td>'+(it.winRate!=null?it.winRate.toFixed(1)+"%":"—")+'</td>'+
+'<td style="text-align:left;font-family:Noto Sans TC;color:var(--dim)">'+esc(it.fitZh)+'</td></tr>').join("")+
+'</tbody></table></div><p style="color:var(--faint);font-size:13px">分級／數字為 MetaTFT 收錄範圍；未收錄者只給合成公式與用途，不編造數據。</p>';
+}
+else if(guideTab==="augs"){
+el.innerHTML='<p style="color:var(--dim);margin:14px 0 0">'+esc(DATA.augmentNote)+'</p>'+
+'<div class="toolbar"><div class="seg" id="augTierSeg">'+["ALL","S","A","B","C","D"].map(t=>'<button data-t="'+t+'" class="'+(augTier===t?"on":"")+'">'+(t==="ALL"?"全部":t+" 級")+'</button>').join("")+'</div>'+
+'<input type="search" id="augSearch" placeholder="搜尋海克斯（英文名）…" value="'+esc(augQ)+'" style="flex:1;min-width:160px" aria-label="搜尋海克斯"></div><div id="augBody"></div>';
+const draw=()=>{
+document.getElementById("augBody").innerHTML=DATA.augmentTiers
+.filter(g=>augTier==="ALL"||g.tier===augTier)
+.map(g=>{const names=g.names.filter(n=>!augQ||n.toLowerCase().includes(augQ.toLowerCase()));
+return names.length?'<div class="tier-h"><span class="tier-badge tier-'+g.tier+'">'+g.tier+'</span><span>'+names.length+' 個</span></div><div class="aug-grid">'+names.map(n=>augChip(n,"aug-chip")).join("")+'</div>':"";}).join("")
+||'<p style="color:var(--dim)">找不到符合的海克斯。</p>';};
+draw();
+document.getElementById("augTierSeg").onclick=e=>{const b=e.target.closest("button");if(!b)return;augTier=b.dataset.t;
+document.querySelectorAll("#augTierSeg button").forEach(x=>x.classList.toggle("on",x===b));draw();};
+document.getElementById("augSearch").oninput=e=>{augQ=e.target.value.trim();draw();};
+}
+else if(guideTab==="traits"){
+el.innerHTML='<div class="card" style="margin-top:16px;padding:6px 18px">'+DATA.traits.map(t=>{
+const url=traitIconUrl(t.nameZh);
+return '<div class="trait-row"><span class="trait-ic">'+(url?'<img src="'+url+'" alt="" loading="lazy" onerror="this.remove()">':esc(t.nameZh.slice(0,1)))+'</span>'+
+'<div style="flex:1"><b>'+esc(t.nameZh)+'</b><p>'+esc(t.effectZh)+'</p></div><span class="th">'+esc(t.thresholds)+'</span></div>';}).join("")+'</div>'+
+'<p style="color:var(--faint);font-size:13px">主要羈絆門檻（OP.GG zh-tw，19.1c 修正值）；特殊羈絆以遊戲內說明為準。</p>';
+}
+else{
+el.innerHTML='<div class="card" style="margin-top:16px;overflow-x:auto"><table><thead><tr><th>等級</th><th>1 費</th><th>2 費</th><th>3 費</th><th>4 費</th><th>5 費</th></tr></thead><tbody>'+
+DATA.shopOdds.map(r=>'<tr><td>'+r.level+' 等</td>'+r.odds.map(o=>'<td class="'+(o>=30?"odds-hot":"")+'">'+o+'%</td>').join("")+'</tr>').join("")+
+'</tbody></table></div>'+
+'<h3 style="margin-top:22px">棋子池</h3><div class="grid g3">'+DATA.pool.map(p=>
+'<div class="card" style="text-align:center"><span class="cost-dot" style="background:'+COST_COLOR[p.cost]+';width:26px;height:26px;font-size:14px">'+p.cost+'</span>'+
+'<div class="num" style="font-size:24px;font-weight:700;margin-top:6px">每隻 '+p.copies+' 張</div><div style="color:var(--dim)">共 '+p.champions+' 名英雄</div></div>').join("")+'</div>'+
+'<p style="color:var(--dim)">讀法：6 等刷 2 費機率 40% 最高，所以二費主 C 在 6 等慢刷；四費主 C 要 8 等（30%）才刷得動。有人同行搶牌時，池子裡剩的張數比機率更重要。</p>';
+}
+}
+/* ---------- Team Builder ---------- */
+const board=new Array(28).fill(null); let selected=null,palCost=0,palQ="";
+const traitThresholds={}; DATA.traits.forEach(t=>{traitThresholds[t.nameZh]=t.thresholds.split("/").map(x=>parseInt(x)).filter(n=>!isNaN(n));});
+function renderBoard(){
+document.getElementById("builderBoard").innerHTML=board.map((u,i)=>u
+?'<button class="cell filled" data-cell="'+i+'" aria-label="移除 '+esc(u)+'">'+unitTile(u,false)+'</button>'
+:'<button class="cell" data-cell="'+i+'" aria-label="空格 '+(i+1)+'"></button>').join("");
+document.querySelectorAll("[data-cell]").forEach(c=>c.onclick=()=>{
+const i=+c.dataset.cell;
+if(board[i]){board[i]=null;}
+else if(selected){if(board.includes(selected)){toast(selected+" 已經在棋盤上了");return;}board[i]=selected;selected=null;document.getElementById("paletteHint").textContent="已放上棋盤，可再選下一位英雄。";}
+else{toast("先在右邊點一位英雄");return;}
+renderBoard();renderPalette();});
+const n=board.filter(Boolean).length;
+document.getElementById("boardCount").textContent=n?"· 已放 "+n+" 隻":"";
+renderBuilderTraits();
+}
+function renderBuilderTraits(){
+const counts={};
+board.filter(Boolean).forEach(u=>{const ch=champByZh[u];if(ch)ch.traitsZh.forEach(t=>counts[t]=(counts[t]||0)+1);});
+const rows=Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+document.getElementById("builderTraits").innerHTML=rows.length?rows.map(([t,n])=>{
+const th=traitThresholds[t]; const active=th?th.filter(x=>n>=x).pop():null;
+const next=th?th.find(x=>x>n):null;
+const url=traitIconUrl(t);
+return '<div class="trait-count"><span class="trait-ic" style="width:32px;height:32px;border-radius:8px">'+(url?'<img src="'+url+'" alt="" loading="lazy" onerror="this.remove()">':esc(t.slice(0,1)))+'</span>'+
+'<b>'+esc(t)+'</b>'+(th?'<span class="'+(active?"on":"off")+'">'+(active?"已啟動 "+active+" 件":"未啟動")+(next?" · 差 "+(next-n)+" 隻到 "+next+" 件":"")+'</span>':'<span class="off">特殊羈絆</span>')+
+'<span class="n">'+n+'</span></div>';}).join("")
+:'<p style="color:var(--dim);margin:0">還沒放棋子。</p>';
+}
+function renderPalette(){
+const list=DATA.champions.filter(c=>(!palCost||c.cost===palCost)&&(!palQ||c.nameZh.includes(palQ)||c.nameEn.toLowerCase().includes(palQ.toLowerCase())));
+document.getElementById("palette").innerHTML=list.map(c=>
+'<button data-champ="'+esc(c.nameZh)+'" class="'+(selected===c.nameZh?"sel":"")+(board.includes(c.nameZh)?" placed":"")+'">'+unitTile(c.nameZh,false)+'</button>').join("");
+document.querySelectorAll("[data-champ]").forEach(b=>b.onclick=()=>{
+selected=selected===b.dataset.champ?null:b.dataset.champ;
+document.getElementById("paletteHint").textContent=selected?"已選 "+selected+"，點棋盤空格放上去。":"先點一位英雄，再點棋盤空格。";
+renderPalette();});
+}
+document.getElementById("paletteSearch").oninput=e=>{palQ=e.target.value.trim();renderPalette()};
+document.getElementById("paletteCost").addEventListener("click",e=>{
+const b=e.target.closest("button");if(!b)return;palCost=+b.dataset.cost;
+document.querySelectorAll("#paletteCost button").forEach(x=>x.classList.toggle("on",x===b));renderPalette();});
+document.getElementById("boardClear").onclick=()=>{board.fill(null);selected=null;document.getElementById("shareOut").innerHTML="";renderBoard();renderPalette();};
+function encodeTeam(){return btoa(unescape(encodeURIComponent(JSON.stringify(board)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+function decodeTeam(code){
+const b64=code.trim().replace(/-/g,"+").replace(/_/g,"/");
+return JSON.parse(decodeURIComponent(escape(atob(b64))));
+}
+document.getElementById("boardShare").onclick=()=>{
+if(!board.some(Boolean)){toast("先放幾隻棋子再產生分享碼");return;}
+const code="TFTFIT-"+encodeTeam();
+const names=board.filter(Boolean).join("、");
+document.getElementById("shareOut").innerHTML='<code class="share">'+esc(code)+'</code>'+
+'<button class="btn" id="shareCopy" type="button">複製分享碼</button> <span style="color:var(--dim);font-size:13.5px">'+esc(names)+'</span>';
+document.getElementById("shareCopy").onclick=()=>copyText(code,"分享碼已複製，貼給朋友就能還原陣容");
+};
+document.getElementById("boardImport").onclick=()=>{
+const raw=document.getElementById("importCode").value.trim().replace(/^TFTFIT-/,"");
+if(!raw){toast("先貼上分享碼");return;}
+try{const arr=decodeTeam(raw);
+if(!Array.isArray(arr)||arr.length!==28)throw new Error("bad");
+arr.forEach((u,i)=>board[i]=(u&&champByZh[u])?u:null);
+selected=null;renderBoard();renderPalette();toast("陣容已載入");
+}catch(e){toast("分享碼看不懂，確認有完整複製");}
+};
+/* ---------- FAQ ---------- */
+const FAQS=[
+["這跟 OP.GG、MetaTFT 有什麼不一樣？","它們給所有人同一張通用榜；棋適配把你的個人戰績算進去重排——你玩得順的羈絆往前、你玩不好的熱門陣往後，並標出「通用強但你玩不好／冷門但你超會玩」。Tier List 我們也有，個人適配是別人沒有的。"],
+["現在能查我自己的帳號嗎？","公開版第一版還不行，目前用示範玩家「無尾熊 #7143」的真實戰績展示效果。任意玩家即時分析需要接 Riot 官方 API，正在開發中——在個人適配頁留下 Riot ID 加入候補，上線優先通知。我們不會假裝已經能查。"],
+["數據多久更新一次？準嗎？","目前是 2026-12-11 的快照（棋組 19／19.1c），OP.GG 與 MetaTFT 雙來源交叉，兩邊不一致的地方會並列標示（例如古典樂燼 MetaTFT 給 S、OP.GG 給 A）。即時版上線後會改為定期自動更新並標示資料日期。"],
+["會不會被 Riot 封號？","不會。我們只用公開的賽後戰績做賽前推薦與賽後復盤，不即時偵查對手、不讀取進行中的對局、不做 overlay。這些是 Riot 明文禁止的功能，我們不做、也不會加。"],
+["Pro 要多少錢？現在能買嗎？","月費 NT$149、年費 NT$990，即將推出，目前不收費。依 Riot 第三方工具規範，產品註冊審核通過後才開放付費，且保留完整免費版。"],
+["適配分是保證上分嗎？","不是。它是賽前選陣參考：開局牌、裝備、海克斯與同行家數都會影響單場結果。適配分幫你把「環境強」和「你玩得順」一起考慮，減少硬玩不適合自己的陣容。"]
+];
+document.getElementById("faqList").innerHTML=FAQS.map(([q,a])=>'<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>').join("");
+/* ---------- 初始化 ---------- */
+renderComps();renderFit();renderGuide();renderBoard();renderPalette();
+const startHash=location.hash.replace("#","");
+go(PAGES.some(p=>p[0]===startHash)?startHash:"home");
+const teamParam=new URLSearchParams(location.search).get("team");
+if(teamParam){document.getElementById("importCode").value=teamParam;document.getElementById("boardImport").click();go("builder");}
+</script>
+</body>
+</html>
